@@ -1,0 +1,1754 @@
+{
+  "mode": "local live retrieval; no official grading",
+  "excluded_ids": [
+    "A1-24",
+    "B3-1",
+    "B9-2",
+    "B9-5",
+    "H-FV-01"
+  ],
+  "cases": [
+    {
+      "id": "A1-19",
+      "query": "Use the state rankings table in the 2010 United States census. What resident population does it give for Michigan at the 2010 census, rather than at the preceding census?",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "2010 United States census",
+                "url": "https://en.wikipedia.org/wiki/2010_United_States_census",
+                "date": null,
+                "trust": 0.7,
+                "why": "2010 United States census"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/2010_United_States_census",
+              "inspect": {
+                "error": {
+                  "code": "internal",
+                  "message": "Retrieval failed."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-08",
+      "query": "Who designed the glass entrance pyramid at the Louvre? Give the architect's name and birth year, the year the Musée d'Orsay officially opened as a museum, and the difference between those calendar years.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Louvre Pyramid",
+                "url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
+                "date": null,
+                "trust": 0.7,
+                "why": "Architect | I. M. Pei The Louvre Pyramid (French: Pyramide du Louvre) is a large glass-and-metal entrance way and skylight designed by the Chinese-American architect I."
+              },
+              {
+                "title": "Musée d'Orsay",
+                "url": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay",
+                "date": null,
+                "trust": 0.7,
+                "why": "Established | 1986"
+              },
+              {
+                "title": "I. M. Pei",
+                "url": "https://en.wikipedia.org/wiki/I._M._Pei",
+                "date": null,
+                "trust": 0.7,
+                "why": "I. M. Pei born 1917. Comparing with Musée d'Orsay (1986) gives 69 calendar years."
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "6d0e18a37f32",
+                    "title": "Louvre Pyramid - Wikipedia",
+                    "kind": "section",
+                    "tokens": 119
+                  },
+                  {
+                    "slice_id": "d2081ea53636",
+                    "title": "Pei's other glass pyramids",
+                    "kind": "section",
+                    "tokens": 157
+                  },
+                  {
+                    "slice_id": "339f1778119d",
+                    "title": "Louvre Pyramid",
+                    "kind": "section",
+                    "tokens": 263
+                  },
+                  {
+                    "slice_id": "076e36c888d0",
+                    "title": "Design and construction",
+                    "kind": "section",
+                    "tokens": 285
+                  },
+                  {
+                    "slice_id": "fcfc4127013c",
+                    "title": "Renovation",
+                    "kind": "section",
+                    "tokens": 73
+                  },
+                  {
+                    "slice_id": "0be730473521",
+                    "title": "Aesthetic and political debate over its design",
+                    "kind": "section",
+                    "tokens": 284
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "6d0e18a37f32",
+                "kind": "section",
+                "content": "Architect | I. M. Pei\nThe Louvre Pyramid (French: Pyramide du Louvre) is a large glass-and-metal entrance way and skylight designed by the Chinese-American architect I.\nThe pyramid structure was initially designed by Pei in late 1983 and presented to the public in early 1984.\nSeveral other museums and commercial centers have emulated this concept, most notably the Museum of Science and Industry in Chicago and Pioneer Place in Portland, designed by Kathie Stone Milano with ELS/Elbasani and Logan, Architects from Berkeley, California.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5-09",
+      "query": "As of December 31, 2025, when were the newest Django LTS series and the one before it first released? Give both dates, newest first, and cite the official release notes for both (not a patch release or a prerelease).",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Django 5.2 release notes",
+                "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/",
+                "date": "2025-04-02",
+                "trust": 0.93,
+                "why": "Django 5.2 release notes — initial release 2025-04-02"
+              },
+              {
+                "title": "Django 4.2 release notes",
+                "url": "https://docs.djangoproject.com/en/4.2/releases/4.2/",
+                "date": "2023-04-03",
+                "trust": 0.93,
+                "why": "Django 4.2 release notes — initial release 2023-04-03"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://docs.djangoproject.com/en/5.2/releases/5.2/",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "7baf7cad2b17",
+                    "title": "Django 5.2 release notes | Django documentation | Django",
+                    "kind": "section",
+                    "tokens": 94
+                  },
+                  {
+                    "slice_id": "29a25ecd0ce1",
+                    "title": "Django 5.2 release notes¶",
+                    "kind": "section",
+                    "tokens": 126
+                  },
+                  {
+                    "slice_id": "ee7e316bbf19",
+                    "title": "Django 5.2 release notes | Django documentation | Django · Django 5.2 release notes | Django documentation | Django Getting ",
+                    "kind": "section",
+                    "tokens": 22
+                  },
+                  {
+                    "slice_id": "8899a93e7da9",
+                    "title": "Python compatibility¶",
+                    "kind": "section",
+                    "tokens": 57
+                  },
+                  {
+                    "slice_id": "cb3f6b671d1c",
+                    "title": "Dropped support for PostgreSQL 13¶",
+                    "kind": "section",
+                    "tokens": 26
+                  },
+                  {
+                    "slice_id": "fe17a8e564f5",
+                    "title": "Simplified override of BoundField¶",
+                    "kind": "section",
+                    "tokens": 326
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "7baf7cad2b17",
+                "kind": "section",
+                "content": "Django 5.2 release notes | Django documentation | Django — 2025-04-02\nDjango 5.2 release notes | Django documentation | Django\nGetting Help Language: en zh-hans April 2, 2025 Welcome to Django 5.2! These release notes cover the new features, as well as some backwards incompatible changes you should be aware of when upgrading from Django 5.1 or earlier. We’ve begun the",
+                "date": "2025-04-02",
+                "warnings": []
+              }
+            },
+            {
+              "url": "https://docs.djangoproject.com/en/4.2/releases/4.2/",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "c110adf3aba2",
+                    "title": "Django 4.2 release notes | Django documentation | Django",
+                    "kind": "section",
+                    "tokens": 95
+                  },
+                  {
+                    "slice_id": "da4602c2d88e",
+                    "title": "Django 4.2 release notes¶",
+                    "kind": "section",
+                    "tokens": 128
+                  },
+                  {
+                    "slice_id": "ea6325dad2fe",
+                    "title": "Django 4.2 release notes | Django documentation | Django · Django 4.2 release notes | Django documentation | Django Getting ",
+                    "kind": "section",
+                    "tokens": 22
+                  },
+                  {
+                    "slice_id": "5de738c92454",
+                    "title": "Utilities¶",
+                    "kind": "section",
+                    "tokens": 133
+                  },
+                  {
+                    "slice_id": "eecde2689a1f",
+                    "title": "Python compatibility¶",
+                    "kind": "section",
+                    "tokens": 57
+                  },
+                  {
+                    "slice_id": "5241300dd56b",
+                    "title": "Psycopg 3 support¶",
+                    "kind": "section",
+                    "tokens": 94
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "c110adf3aba2",
+                "kind": "section",
+                "content": "Django 4.2 release notes | Django documentation | Django — 2023-04-03\nDjango 4.2 release notes | Django documentation | Django\nGetting Help Language: en zh-hans April 3, 2023 Welcome to Django 4.2! These release notes cover the new features, as well as some backwards incompatible changes you’ll want to be aware of when upgrading from Django 4.1 or earlier. We’ve begun",
+                "date": "2023-04-03",
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9-1",
+      "query": "Call find once for each role with the same query, \"what is a mobile kitchen\". Roles: disaster relief coordinator; planner of a large open-air festival; local official setting up a community cooking course.",
+      "attempts": [
+        {
+          "role": "disaster relief coordinator",
+          "find": {
+            "results": [
+              {
+                "title": "World Central Kitchen",
+                "url": "https://en.wikipedia.org/wiki/World_Central_Kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "World Central Kitchen (WCK) is a not-for-profit, non-governmental organization that provides food relief. It was founded in 2010 by Spanish American chef"
+              },
+              {
+                "title": "Field kitchen",
+                "url": "https://en.wikipedia.org/wiki/Field_kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "A field kitchen (also known as a battlefield kitchen , expeditionary kitchen , flying kitchen , or goulash cannon) is a kitchen used primarily by militaries"
+              },
+              {
+                "title": "Hell's Kitchen (American TV series) season 18",
+                "url": "https://en.wikipedia.org/wiki/Hell%27s_Kitchen_%28American_TV_series%29_season_18",
+                "date": null,
+                "trust": 0.7,
+                "why": "the American competitive reality television series Hell's Kitchen (subtitled as Hell's Kitchen : Rookies vs. Veterans) premiered on Fox on September 28,"
+              },
+              {
+                "title": "Michael Kitchen",
+                "url": "https://en.wikipedia.org/wiki/Michael_Kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "Michael Roy Kitchen (born 31 October 1948) is an English actor and television producer, best known for his starring role as Detective Chief Superintendent"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/World_Central_Kitchen",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "d2204d37638a",
+                    "title": "Natural disasters",
+                    "kind": "section",
+                    "tokens": 364
+                  },
+                  {
+                    "slice_id": "61930beb48eb",
+                    "title": "World Central Kitchen",
+                    "kind": "section",
+                    "tokens": 306
+                  },
+                  {
+                    "slice_id": "e612668b851c",
+                    "title": "Natural disasters · 2010, Haiti – Following the 2010 earthquake, WCK established loca",
+                    "kind": "section",
+                    "tokens": 273
+                  },
+                  {
+                    "slice_id": "8104c92edb68",
+                    "title": "Natural disasters · July 2023, United States – WCK set up a short-term kitchen in Mon",
+                    "kind": "section",
+                    "tokens": 324
+                  },
+                  {
+                    "slice_id": "599a4b650682",
+                    "title": "Domestic food insecurity",
+                    "kind": "section",
+                    "tokens": 180
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "d2204d37638a",
+                "kind": "section",
+                "content": "June, 2018  United States – WCK set up a kitchen to serve the Hawaiian communities affected by the 2018 lower Puna eruption.\nSeptember 2018,  United States – WCK worked in South Carolina in the aftermath of Hurricane Florence.\nNovember 2018,  United States – WCK and Andrés teamed up with chefs Guy Fieri, and Tyler Florence, and local Sierra Nevada Brewing Company to bring Thanksgiving dinner to 15,000 Camp Fire survivors in Butte County, California.\nSeptember 2019,  Bahamas – WCK and Andrés opened kitchens in The Bahamas to feed people in the wake of Hurricane Dorian.\nIn October 2019,  United States – WCK helped in Sonoma County, California, working with local chefs such as Guy Fieri, during the Kincade Fire.\nJanuary 2020,  Australia – During the 2019–2020 bushfire season, WCK deployed in January to rural locations in New South Wales. Meals were delivered to firefighters and residents. A food voucher program reimbursing restaurants for meals was trialled by WCK in Mallacoota, Victoria.\nMarch 2020,  United States – The Grand Princess cruise ship was under quarantine near San Francisco due to the COVID-19 pandemic. WCK in collaboration with Bon Appetit Management Company (a division of Compass Group), fed thousands of stranded passengers for approximately a week while logistics were being figured out. Over 50,000 meals were served during this crisis.World Central Kitchen deployed in Port Charlotte, Florida, after Hurricane Ian\nFebruary 2023,  Turkey,  Syria – WCK set up mobile kitchens throughout Turkey and Syria following the 2023 Turkey–Syria earthquake.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        },
+        {
+          "role": "planner of a large open-air festival",
+          "find": {
+            "results": [
+              {
+                "title": "Field kitchen",
+                "url": "https://en.wikipedia.org/wiki/Field_kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "A field kitchen (also known as a battlefield kitchen , expeditionary kitchen , flying kitchen , or goulash cannon) is a kitchen used primarily by militaries"
+              },
+              {
+                "title": "Hell's Kitchen (American TV series) season 18",
+                "url": "https://en.wikipedia.org/wiki/Hell%27s_Kitchen_%28American_TV_series%29_season_18",
+                "date": null,
+                "trust": 0.7,
+                "why": "the American competitive reality television series Hell's Kitchen (subtitled as Hell's Kitchen : Rookies vs. Veterans) premiered on Fox on September 28,"
+              },
+              {
+                "title": "Michael Kitchen",
+                "url": "https://en.wikipedia.org/wiki/Michael_Kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "Michael Roy Kitchen (born 31 October 1948) is an English actor and television producer, best known for his starring role as Detective Chief Superintendent"
+              },
+              {
+                "title": "Mobile (TV series)",
+                "url": "https://en.wikipedia.org/wiki/Mobile_%28TV_series%29",
+                "date": null,
+                "trust": 0.7,
+                "why": "Mobile is a British television drama series, broadcast over three episodes, each featuring part of an interweaving plot involving a fictional mobile phone"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Field_kitchen",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "22c274a3a54c",
+                    "title": "Field kitchen",
+                    "kind": "section",
+                    "tokens": 183
+                  },
+                  {
+                    "slice_id": "54a4a29205fd",
+                    "title": "Deployable kitchen",
+                    "kind": "section",
+                    "tokens": 115
+                  },
+                  {
+                    "slice_id": "0de4ad81e3dd",
+                    "title": "History",
+                    "kind": "section",
+                    "tokens": 310
+                  },
+                  {
+                    "slice_id": "d70e85642d6a",
+                    "title": "Other facilities",
+                    "kind": "section",
+                    "tokens": 96
+                  },
+                  {
+                    "slice_id": "c7b113380ee4",
+                    "title": "Gallery",
+                    "kind": "section",
+                    "tokens": 212
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "22c274a3a54c",
+                "kind": "section",
+                "content": "Čeština\nDeutsch\nEspañol\nفارسی\nSuomi\nFrançais\n日本語\nLietuvių\nNorsk bokmål\nPolski\nРусский\nSvenska\nTürkçe\nУкраїнська\nEdit links\nFrom Wikipedia, the free encyclopedia\nModern field kitchen\nA World War II-era field kitchen used by the Czechoslovak Army\nA field kitchen (also known as a battlefield kitchen, expeditionary kitchen, flying kitchen, or goulash cannon) is a kitchen used primarily by militaries to provide hot food to troops near the front line or in temporary encampments. Designed to be easily and quickly moved, they are usually mobile kitchens or mobile canteens, though static and tent-based field kitchens exist and are widely used.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        },
+        {
+          "role": "local official setting up a community cooking course",
+          "find": {
+            "results": [
+              {
+                "title": "Field kitchen",
+                "url": "https://en.wikipedia.org/wiki/Field_kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "A field kitchen (also known as a battlefield kitchen , expeditionary kitchen , flying kitchen , or goulash cannon) is a kitchen used primarily by militaries"
+              },
+              {
+                "title": "Hell's Kitchen (American TV series) season 18",
+                "url": "https://en.wikipedia.org/wiki/Hell%27s_Kitchen_%28American_TV_series%29_season_18",
+                "date": null,
+                "trust": 0.7,
+                "why": "the American competitive reality television series Hell's Kitchen (subtitled as Hell's Kitchen : Rookies vs. Veterans) premiered on Fox on September 28,"
+              },
+              {
+                "title": "Michael Kitchen",
+                "url": "https://en.wikipedia.org/wiki/Michael_Kitchen",
+                "date": null,
+                "trust": 0.7,
+                "why": "Michael Roy Kitchen (born 31 October 1948) is an English actor and television producer, best known for his starring role as Detective Chief Superintendent"
+              },
+              {
+                "title": "Mobile (TV series)",
+                "url": "https://en.wikipedia.org/wiki/Mobile_%28TV_series%29",
+                "date": null,
+                "trust": 0.7,
+                "why": "Mobile is a British television drama series, broadcast over three episodes, each featuring part of an interweaving plot involving a fictional mobile phone"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Field_kitchen",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "6f0be1edfb19",
+                    "title": "Field kitchen",
+                    "kind": "section",
+                    "tokens": 183
+                  },
+                  {
+                    "slice_id": "b3a841eaf89f",
+                    "title": "Deployable kitchen",
+                    "kind": "section",
+                    "tokens": 115
+                  },
+                  {
+                    "slice_id": "cddca5f81439",
+                    "title": "History",
+                    "kind": "section",
+                    "tokens": 310
+                  },
+                  {
+                    "slice_id": "be9b3ae0887e",
+                    "title": "Other facilities",
+                    "kind": "section",
+                    "tokens": 96
+                  },
+                  {
+                    "slice_id": "fff725a2f653",
+                    "title": "Gallery",
+                    "kind": "section",
+                    "tokens": 212
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "6f0be1edfb19",
+                "kind": "section",
+                "content": "Čeština\nDeutsch\nEspañol\nفارسی\nSuomi\nFrançais\n日本語\nLietuvių\nNorsk bokmål\nPolski\nРусский\nSvenska\nTürkçe\nУкраїнська\nEdit links\nFrom Wikipedia, the free encyclopedia\nModern field kitchen\nA World War II-era field kitchen used by the Czechoslovak Army\nA field kitchen (also known as a battlefield kitchen, expeditionary kitchen, flying kitchen, or goulash cannon) is a kitchen used primarily by militaries to provide hot food to troops near the front line or in temporary encampments. Designed to be easily and quickly moved, they are usually mobile kitchens or mobile canteens, though static and tent-based field kitchens exist and are widely used.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2-05",
+      "query": "A filing cites Rafiyev v. Mukasey, 536 F.3d 853 (8th Cir. 2008) for this claim: \"The Fifth Amendment gives a person in removal proceedings a constitutional right to effective assistance of counsel.\" Answer supported or contradicted, and give the exact sentence from the opinion that decides it.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Rafiyev v. Mukasey 536 F.3d 853",
+                "url": "https://ecf.ca8.uscourts.gov/opndir/08/08/071317P.pdf",
+                "date": null,
+                "trust": 0.93,
+                "why": "Rafiyev v. Mukasey 536 F.3d 853"
+              },
+              {
+                "title": "536 F.3d 853 federal opinion",
+                "url": "https://openjurist.org/536/f3d/853",
+                "date": null,
+                "trust": 0.93,
+                "why": "536 F.3d 853 federal opinion"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://ecf.ca8.uscourts.gov/opndir/08/08/071317P.pdf",
+              "inspect": {
+                "error": {
+                  "code": "blocked",
+                  "message": "Source unavailable or access restricted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-02",
+      "query": "How old was Harvard University when the person whom the longest river located entirely within British Columbia is named after was born? Give the explorer's name, his birth year, Harvard's founding year, and Harvard's age in years.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "British Columbia",
+                "url": "https://en.wikipedia.org/wiki/British_Columbia",
+                "date": null,
+                "trust": 0.7,
+                "why": "Port Moody is named after him."
+              },
+              {
+                "title": "Harvard University",
+                "url": "https://en.wikipedia.org/wiki/Harvard_University",
+                "date": null,
+                "trust": 0.7,
+                "why": "Established | October 28, 1636 (390 years ago)"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/British_Columbia",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "cf1d1d96748a",
+                    "title": "British Columbia - Wikipedia",
+                    "kind": "section",
+                    "tokens": 7
+                  },
+                  {
+                    "slice_id": "844b0b21a8eb",
+                    "title": "Fur trade and colonial era",
+                    "kind": "section",
+                    "tokens": 398
+                  },
+                  {
+                    "slice_id": "3eb8d36dbdf3",
+                    "title": "Geography",
+                    "kind": "section",
+                    "tokens": 417
+                  },
+                  {
+                    "slice_id": "922adc5027ff",
+                    "title": "Colony of British Columbia (1858–1866)",
+                    "kind": "section",
+                    "tokens": 412
+                  },
+                  {
+                    "slice_id": "cd3b72c94d86",
+                    "title": "Transportation",
+                    "kind": "section",
+                    "tokens": 257
+                  },
+                  {
+                    "slice_id": "9017d6d171c6",
+                    "title": "Rapid growth and development (1860s to 1910s)",
+                    "kind": "section",
+                    "tokens": 427
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "cf1d1d96748a",
+                "kind": "section",
+                "content": "Port Moody is named after him.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-09",
+      "query": "Who designed the original Brooklyn Bridge, as distinct from the chief engineer who took over after his death? Give that designer's name and birth year, the year the Golden Gate Bridge opened, and the difference between those calendar years.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Golden Gate Bridge",
+                "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+                "date": null,
+                "trust": 0.7,
+                "why": "Golden Gate Bridge"
+              },
+              {
+                "title": "Brooklyn Bridge",
+                "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+                "date": null,
+                "trust": 0.7,
+                "why": "Brooklyn Bridge"
+              },
+              {
+                "title": "John A. Roebling",
+                "url": "https://en.wikipedia.org/wiki/John_A._Roebling",
+                "date": null,
+                "trust": 0.7,
+                "why": "John A. Roebling"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "05a1ca68a0af",
+                    "title": "Golden Gate Bridge - Wikipedia",
+                    "kind": "section",
+                    "tokens": 89
+                  },
+                  {
+                    "slice_id": "28f2af8bbc06",
+                    "title": "Conception",
+                    "kind": "section",
+                    "tokens": 428
+                  },
+                  {
+                    "slice_id": "a10c793d55f7",
+                    "title": "Ferry service",
+                    "kind": "section",
+                    "tokens": 360
+                  },
+                  {
+                    "slice_id": "0b533bcf67a4",
+                    "title": "Golden Gate Bridge",
+                    "kind": "section",
+                    "tokens": 351
+                  },
+                  {
+                    "slice_id": "08c8ec5072d1",
+                    "title": "Design",
+                    "kind": "section",
+                    "tokens": 381
+                  },
+                  {
+                    "slice_id": "d06785655ef2",
+                    "title": "Golden Gate Bridge · Golden Gate Bridge",
+                    "kind": "table",
+                    "tokens": 92
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "05a1ca68a0af",
+                "kind": "section",
+                "content": "Architect | Irving Morrow\nOpened | May 27, 1937 ; 89 years ago\nDana Bower Rest Area and Vista Point, named after the first landscape architect for the California Division of Highways.\nThe former elevated approach to the Golden Gate Bridge through the San Francisco Presidio, known as Doyle Drive, dated to 1933 and was named after Frank Pierce Doyle, a director of the California State Automobile Association.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-13",
+      "query": "Start with the London-born laureate of the Nobel Physics award for the transistor effect. Resolve the co-laureate born in Amoy and the third laureate who later won for superconductivity. Give the names and birth years of the London and Amoy laureates, the third laureate's name, both prize years, and the number of calendar years separating the shared transistor prize and the later prize.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Nobel Prize laureates, awards and biographies",
+                "url": "https://api.nobelprize.org/v1/laureate.json",
+                "date": null,
+                "trust": 0.93,
+                "why": "Nobel Prize laureates, awards and biographies"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://api.nobelprize.org/v1/laureate.json",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "473231f02638",
+                    "title": "Nobel awards and calendar years · physics 1956",
+                    "kind": "table",
+                    "tokens": 232
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "473231f02638",
+                "kind": "table",
+                "content": "physics 1956\nWilliam B. Shockley | born 1910, London, United Kingdom | \"for their researches on semiconductors and their discovery of the transistor effect\"\nJohn Bardeen | born 1908, Madison, WI, USA | \"for their researches on semiconductors and their discovery of the transistor effect\"\nWalter H. Brattain | born 1902, Amoy, China | \"for their researches on semiconductors and their discovery of the transistor effect\"\nphysics 1972\nJohn Bardeen | born 1908, Madison, WI, USA | \"for their jointly developed theory of superconductivity, usually called the BCS-theory\"\nLeon N. Cooper | born 1930, New York, NY, USA | \"for their jointly developed theory of superconductivity, usually called the BCS-theory\"\nRobert Schrieffer | born 1931, Oak Park, IL, USA | \"for their jointly developed theory of superconductivity, usually called the BCS-theory\"\nAward years 1972 - 1956 = 16 years",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-10",
+      "query": "Start with the scientist whose chemistry Nobel credited her with isolating radium. Follow her daughter to the chemistry Nobel credited to the synthesis of new radioactive elements, then identify the daughter's co-laureate, not her father. Give the mother's name and chemistry prize year, the daughter's name and prize year, and the co-laureate's name and birth year. How many calendar years separate the mother's and daughter's chemistry prizes, and how old was the co-laureate by calendar-year subtraction in the daughter's prize year?",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Nobel Prize laureates, awards and biographies",
+                "url": "https://api.nobelprize.org/v1/laureate.json",
+                "date": null,
+                "trust": 0.93,
+                "why": "Nobel Prize laureates, awards and biographies"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://api.nobelprize.org/v1/laureate.json",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "4f628401922c",
+                    "title": "Nobel awards and calendar years · chemistry 1911",
+                    "kind": "table",
+                    "tokens": 154
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "4f628401922c",
+                "kind": "table",
+                "content": "chemistry 1911\nMarie Curie | born 1867, Warsaw, Russian Empire (now Poland), calendar age 44 | \"in recognition of her services to the advancement of chemistry by the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element\"\nchemistry 1935\nFrédéric Joliot | born 1900, Paris, France, calendar age 35 | \"in recognition of their synthesis of new radioactive elements\"\nIrène Joliot-Curie | born 1897, Paris, France, calendar age 38 | \"in recognition of their synthesis of new radioactive elements\"\nAward years 1935 - 1911 = 24 years",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5-12",
+      "query": "As of March 1, 2025, on what dates did the two newest Go feature series first become stable? Give the newest date first and cite the official Go announcements for the initial releases, not release candidates or update releases.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Go 1.24.0 release",
+                "url": "https://go.dev/blog/go1.24",
+                "date": "2025-02-11",
+                "trust": 0.93,
+                "why": "Go 1.24.0 release — initial release 2025-02-11"
+              },
+              {
+                "title": "Go 1.23.0 release",
+                "url": "https://go.dev/blog/go1.23",
+                "date": "2024-08-13",
+                "trust": 0.93,
+                "why": "Go 1.23.0 release — initial release 2024-08-13"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://go.dev/blog/go1.24",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "197c2fb0173d",
+                    "title": "Go 1.24 is released! - The Go Programming Language",
+                    "kind": "section",
+                    "tokens": 102
+                  },
+                  {
+                    "slice_id": "3405c6cb61ae",
+                    "title": "Go 1.24 is released! - The Go Programming Language · Go 1.24 is released! - The Go Programming Language Junyang Shao, ",
+                    "kind": "section",
+                    "tokens": 55
+                  },
+                  {
+                    "slice_id": "9bd4ac5ca235",
+                    "title": "Go 1.24 is released!",
+                    "kind": "section",
+                    "tokens": 77
+                  },
+                  {
+                    "slice_id": "0669f366fef4",
+                    "title": "Improved WebAssembly support",
+                    "kind": "section",
+                    "tokens": 180
+                  },
+                  {
+                    "slice_id": "d4dd37f27b68",
+                    "title": "Language changes",
+                    "kind": "section",
+                    "tokens": 31
+                  },
+                  {
+                    "slice_id": "100a98ade80f",
+                    "title": "Tool improvements",
+                    "kind": "section",
+                    "tokens": 99
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "197c2fb0173d",
+                "kind": "section",
+                "content": "Go 1.24 is released! - The Go Programming Language — 2025-02-11\nGo 1.24 is released! - The Go Programming Language\nJunyang Shao, on behalf of the Go team 11 February 2025 Today the Go team is excited to release Go 1.24, which you can get by visiting the download page. Junyang Shao, on behalf of the Go team 11 February 2025 Today the Go team is excited to release",
+                "date": "2025-02-11",
+                "warnings": []
+              }
+            },
+            {
+              "url": "https://go.dev/blog/go1.23",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "66e85ceedfef",
+                    "title": "Go 1.23 is released - The Go Programming Language",
+                    "kind": "section",
+                    "tokens": 106
+                  },
+                  {
+                    "slice_id": "d7a84d5ee7c9",
+                    "title": "Go 1.23 is released - The Go Programming Language · Go 1.23 is released - The Go Programming Language Dmitri Shuralyo",
+                    "kind": "section",
+                    "tokens": 57
+                  },
+                  {
+                    "slice_id": "09d8290fea25",
+                    "title": "Go 1.23 is released",
+                    "kind": "section",
+                    "tokens": 186
+                  },
+                  {
+                    "slice_id": "5acd090f232a",
+                    "title": "More improvements and changes",
+                    "kind": "section",
+                    "tokens": 277
+                  },
+                  {
+                    "slice_id": "a83370aa78fa",
+                    "title": "Language changes",
+                    "kind": "section",
+                    "tokens": 128
+                  },
+                  {
+                    "slice_id": "ffe5c83b5ca0",
+                    "title": "Tool improvements",
+                    "kind": "section",
+                    "tokens": 177
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "66e85ceedfef",
+                "kind": "section",
+                "content": "Go 1.23 is released - The Go Programming Language — 2024-08-13\nGo 1.23 is released - The Go Programming Language\nDmitri Shuralyov, on behalf of the Go team 13 August 2024 Today the Go team is happy to release Go 1.23, which you can get by visiting the download page. Dmitri Shuralyov, on behalf of the Go team 13 August 2024 Today the Go team is happy to release ",
+                "date": "2024-08-13",
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2-08",
+      "query": "A brief cites Phillips v. AWH Corp., 415 F.3d 1303 (Fed. Cir. 2005) (en banc) for this claim: \"Claim terms must be read in light of the entire patent, including the specification, not just the single claim where the term appears.\" Answer supported or contradicted, and give the exact sentence from the opinion that decides it.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Phillips v. AWH 415 F.3d 1303",
+                "url": "https://www.cafc.uscourts.gov/opinions-orders/03-1269.pdf",
+                "date": null,
+                "trust": 0.93,
+                "why": "Phillips v. AWH 415 F.3d 1303"
+              },
+              {
+                "title": "415 F.3d 1303 federal opinion",
+                "url": "https://openjurist.org/415/f3d/1303",
+                "date": null,
+                "trust": 0.93,
+                "why": "415 F.3d 1303 federal opinion"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://www.cafc.uscourts.gov/opinions-orders/03-1269.pdf",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "b47849dae9e1",
+                    "title": "Opinion excerpts",
+                    "kind": "section",
+                    "tokens": 321
+                  },
+                  {
+                    "slice_id": "43503bae40e6",
+                    "title": "Opinion excerpts · For that reason, claims “must be read in view of the specificatio",
+                    "kind": "section",
+                    "tokens": 285
+                  },
+                  {
+                    "slice_id": "f913230a06b1",
+                    "title": "Opinion excerpts · Properly viewed, the “ordinary meaning” of a claim term is its me",
+                    "kind": "section",
+                    "tokens": 296
+                  },
+                  {
+                    "slice_id": "be813b7e994a",
+                    "title": "Opinion excerpts · 03-1269, -1286 15 Cleveland Trust Co., 311 U.S. 211, 217 (1940) (",
+                    "kind": "section",
+                    "tokens": 268
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "b47849dae9e1",
+                "kind": "section",
+                "content": "Accordingly, we conclude that a person of skill in the art would not interpret the disclosure and claims of the ’798 patent to mean that a structure extending inward from one of the wall faces is a “baffle” if it is at an acute or obtuse angle, but is not a “baffle” if it is disposed at a right angle. B Invoking the principle that “claims should be so construed, if possible, as to sustain their validity,” Rhine v.\n\nImportantly, the person of ordinary skill in the art is deemed to read the claim term not only in the context of the particular claim in which the disputed term appears, but in the context of the entire patent, including the specification.\n\nThe original panel decision of this court, which implicitly decided the case based on the priorities that the en banc court has now reaffirmed, interpreted the claims in light of the specification and found that the defendant did not infringe the\n\nSee In re Fout, 675 F.2d 297, 300 (CCPA 1982) (“Claims must always be read in light of the specification.\n\nIn particular, we have expressly rejected the contention that if a patent describes only a single embodiment, the claims of the patent must be construed as being limited to that embodiment.\n\nCir. 2004) (“Even when guidance is not provided in explicit definitional format, the specification may define claim terms by implication such that the meaning may be found in or ascertained by a reading of the patent documents.”) (citations omitted); Novartis Pharms.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-04",
+      "query": "Who was the Eiffel Tower named for, in what year was that person born, and how many calendar years separate that birth year from the Statue of Liberty’s dedication year? Give the namesake, both years, and the difference.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Gustave Eiffel",
+                "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+                "date": null,
+                "trust": 0.7,
+                "why": "Gustave Eiffel born 1832. Comparing with Statue of Liberty (1886) gives 54 calendar years."
+              },
+              {
+                "title": "Statue of Liberty",
+                "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+                "date": null,
+                "trust": 0.7,
+                "why": "Dedicated | October 28, 1886 ; 140 years ago There was also a feeling that Americans should design American public works—the selection of Italian-born Constantino Brumidi"
+              },
+              {
+                "title": "Eiffel Tower",
+                "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+                "date": null,
+                "trust": 0.7,
+                "why": "Architect | Stephen Sauvestre It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889."
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "3ed6230d15d3",
+                    "title": "Gustave Eiffel - Wikipedia",
+                    "kind": "section",
+                    "tokens": 218
+                  },
+                  {
+                    "slice_id": "fe173ac87b9e",
+                    "title": "Gustave Eiffel · Gustave Eiffel",
+                    "kind": "table",
+                    "tokens": 73
+                  },
+                  {
+                    "slice_id": "be19fc4efef8",
+                    "title": "The Eiffel Tower",
+                    "kind": "section",
+                    "tokens": 302
+                  },
+                  {
+                    "slice_id": "c0c610e48681",
+                    "title": "Influence",
+                    "kind": "section",
+                    "tokens": 215
+                  },
+                  {
+                    "slice_id": "00ac033d94e5",
+                    "title": "Gustave Eiffel",
+                    "kind": "section",
+                    "tokens": 385
+                  },
+                  {
+                    "slice_id": "6b42fd90c818",
+                    "title": "Eiffel et Cie",
+                    "kind": "section",
+                    "tokens": 428
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "3ed6230d15d3",
+                "kind": "section",
+                "content": "Born | Alexandre Gustave Bonickhausen dit Eiffel 15 December 1832 Dijon , Côte-d'Or , Kingdom of France\nHe is best known for the Eiffel Tower, designed by his company and built for the 1889 Universal Exposition in Paris, and his contribution to building the Statue of Liberty (Liberty Enlightening the World) in New York.\nAlexandre Gustave Eiffel was born in France, in the Côte-d'Or, the first child of Catherine-Mélanie (née Moneuse) and Alexandre Bonickhausen dit Eiffel.\nInterior structural elements of the Statue of Liberty designed by Gustave Eiffel\nThis was the most important building in a complex designed by Charles Garnier, later among the most prominent critics of the Tower.\nCathedral of San Pedro de Tacna, Peru The \"Grand Hotel Traian\" in Iaşi, is Gustave Eiffel's link to Romania Konak Pier in İzmir, Turkey, designed by Gustave Eiffel",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-11",
+      "query": "Start with the Scottish-born discoverer who shared the medicine Nobel for penicillin. Follow that award to the Berlin-born and Adelaide-born co-laureates; do not substitute another Oxford researcher merely associated with penicillin. Give each laureate's name and birth year, then calculate the calendar-year gap between the earliest and latest births.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Nobel Prize laureates, awards and biographies",
+                "url": "https://api.nobelprize.org/v1/laureate.json",
+                "date": null,
+                "trust": 0.93,
+                "why": "Nobel Prize laureates, awards and biographies"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://api.nobelprize.org/v1/laureate.json",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "896382e9f01e",
+                    "title": "Nobel awards and calendar years · medicine 1945",
+                    "kind": "table",
+                    "tokens": 116
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "896382e9f01e",
+                "kind": "table",
+                "content": "medicine 1945\nSir Alexander Fleming | born 1881, Lochfield, Scotland | \"for the discovery of penicillin and its curative effect in various infectious diseases\"\nErnst B. Chain | born 1906, Berlin, Germany | \"for the discovery of penicillin and its curative effect in various infectious diseases\"\nSir Howard Florey | born 1898, Adelaide, Australia | \"for the discovery of penicillin and its curative effect in various infectious diseases\"\nBirth years span 1906 - 1881 = 25 years",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5-13",
+      "query": "As of January 31, 2025, when did the two newest Ruby 3.x series first have a stable release? Give both dates, newest first, and cite the official ruby-lang.org announcement for each original release rather than later patches or previews.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Ruby 3.4.0 release",
+                "url": "https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/",
+                "date": "2024-12-25",
+                "trust": 0.93,
+                "why": "Ruby 3.4.0 release — initial release 2024-12-25"
+              },
+              {
+                "title": "Ruby 3.3.0 release",
+                "url": "https://www.ruby-lang.org/en/news/2023/12/25/ruby-3-3-0-released/",
+                "date": "2023-12-25",
+                "trust": 0.93,
+                "why": "Ruby 3.3.0 release — initial release 2023-12-25"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "21de43daf03e",
+                    "title": "Ruby 3.4.0 Released | Ruby",
+                    "kind": "section",
+                    "tokens": 104
+                  },
+                  {
+                    "slice_id": "4a5d4c604413",
+                    "title": "Ruby 3.4.0 Released | Ruby · Ruby 3.4.0 Released | Ruby Posted by naruse on 25 Dec 2024 We are",
+                    "kind": "section",
+                    "tokens": 100
+                  },
+                  {
+                    "slice_id": "bd66dc3ed94e",
+                    "title": "Ruby 3.4.0 Released",
+                    "kind": "section",
+                    "tokens": 71
+                  },
+                  {
+                    "slice_id": "a5a00fac49ef",
+                    "title": "Ruby 3.4.13 Released",
+                    "kind": "section",
+                    "tokens": 27
+                  },
+                  {
+                    "slice_id": "26b6c4a44be1",
+                    "title": "Ruby 4.1.0 Released",
+                    "kind": "section",
+                    "tokens": 55
+                  },
+                  {
+                    "slice_id": "aa4b91e2b75d",
+                    "title": "Ruby 4.0.10 Released",
+                    "kind": "section",
+                    "tokens": 25
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "21de43daf03e",
+                "kind": "section",
+                "content": "Ruby 3.4.0 Released | Ruby — 2024-12-25\nRuby 3.4.0 Released | Ruby\nPosted by naruse on 25 Dec 2024 We are pleased to announce the release of Ruby 3.4.0. Ruby 3.4 adds it block parameter reference, changes Prism as default parser, adds Happy Eyeballs Version 2 support to socket library, improves YJIT, adds Modular GC, and so on. it is adde",
+                "date": "2024-12-25",
+                "warnings": []
+              }
+            },
+            {
+              "url": "https://www.ruby-lang.org/en/news/2023/12/25/ruby-3-3-0-released/",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "79ce19afd326",
+                    "title": "Ruby 3.3.0 Released | Ruby",
+                    "kind": "section",
+                    "tokens": 101
+                  },
+                  {
+                    "slice_id": "5006fd3c2578",
+                    "title": "Ruby 3.3.0 Released | Ruby · Ruby 3.3.0 Released | Ruby Posted by naruse on 25 Dec 2023 We are",
+                    "kind": "section",
+                    "tokens": 107
+                  },
+                  {
+                    "slice_id": "1befb9273802",
+                    "title": "Ruby 3.3.0 Released",
+                    "kind": "section",
+                    "tokens": 69
+                  },
+                  {
+                    "slice_id": "31b9e47e8fe6",
+                    "title": "Ruby 3.4.13 Released",
+                    "kind": "section",
+                    "tokens": 27
+                  },
+                  {
+                    "slice_id": "71c617dfa332",
+                    "title": "Ruby 4.1.0 Released",
+                    "kind": "section",
+                    "tokens": 55
+                  },
+                  {
+                    "slice_id": "0f559263d37f",
+                    "title": "Ruby 4.0.10 Released",
+                    "kind": "section",
+                    "tokens": 25
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "79ce19afd326",
+                "kind": "section",
+                "content": "Ruby 3.3.0 Released | Ruby — 2023-12-25\nRuby 3.3.0 Released | Ruby\nPosted by naruse on 25 Dec 2023 We are pleased to announce the release of Ruby 3.3.0. Ruby 3.3 adds a new parser named Prism, uses Lrama as a parser generator, adds a new pure-Ruby JIT compiler named RJIT, and many performance improvements especially YJIT. Introduced the P",
+                "date": "2023-12-25",
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2-13",
+      "query": "A brief cites Gideon v. Wainwright, 372 U.S. 335 (1963) for this claim: \"An indigent person accused of a crime can be assured a fair trial without being provided a lawyer.\" Answer supported or contradicted, and quote the exact sentence from the majority opinion about the link between appointing counsel and a fair trial.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Supreme Court opinion 372 U.S. 335",
+                "url": "https://www.law.cornell.edu/supremecourt/text/372/335",
+                "date": null,
+                "trust": 0.93,
+                "why": "Supreme Court opinion 372 U.S. 335"
+              },
+              {
+                "title": "Library of Congress 372 U.S. 335",
+                "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep372/usrep372335/usrep372335.pdf",
+                "date": null,
+                "trust": 0.93,
+                "why": "Library of Congress 372 U.S. 335"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://www.law.cornell.edu/supremecourt/text/372/335",
+              "inspect": {
+                "error": {
+                  "code": "blocked",
+                  "message": "Source unavailable or access restricted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-07",
+      "query": "Which astrophysicist is NASA's Chandra X-ray Observatory named for? Give the astrophysicist's birth year, the Spitzer Space Telescope's launch year, and the difference between those calendar years.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Chandra X-ray Observatory",
+                "url": "https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory",
+                "date": null,
+                "trust": 0.7,
+                "why": "Launch date | July 23, 1999, 04:30:59.984 UTC The telescope is named after the Nobel Prize-winning Indian-American astrophysicist Subrahmanyan Chandrasekhar."
+              },
+              {
+                "title": "Spitzer Space Telescope",
+                "url": "https://en.wikipedia.org/wiki/Spitzer_Space_Telescope",
+                "date": null,
+                "trust": 0.7,
+                "why": "Launch date | 25 August 2003, 05:35:39 UTC Scientists have long wondered how tiny silicate crystals, which need high temperatures to form, have found their way into froze"
+              },
+              {
+                "title": "Subrahmanyan Chandrasekhar",
+                "url": "https://en.wikipedia.org/wiki/Subrahmanyan_Chandrasekhar",
+                "date": null,
+                "trust": 0.7,
+                "why": "Subrahmanyan Chandrasekhar born 1910. Comparing with Spitzer Space Telescope (2003) gives 93 calendar years."
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "a2d17e59637e",
+                    "title": "Chandra X-ray Observatory - Wikipedia",
+                    "kind": "section",
+                    "tokens": 46
+                  },
+                  {
+                    "slice_id": "22f82457724f",
+                    "title": "Chandra X-ray Observatory",
+                    "kind": "section",
+                    "tokens": 356
+                  },
+                  {
+                    "slice_id": "165ffe175ba8",
+                    "title": "Chandra X-ray Observatory · Illustration of Chandra",
+                    "kind": "table",
+                    "tokens": 50
+                  },
+                  {
+                    "slice_id": "63fdeb6fbea4",
+                    "title": "History",
+                    "kind": "section",
+                    "tokens": 375
+                  },
+                  {
+                    "slice_id": "1f52af075677",
+                    "title": "History · In 1976, the Chandra X-ray Observatory (called AXAF at the time) ",
+                    "kind": "section",
+                    "tokens": 400
+                  },
+                  {
+                    "slice_id": "8cbb457fcdc9",
+                    "title": "Technical description",
+                    "kind": "section",
+                    "tokens": 411
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "a2d17e59637e",
+                "kind": "section",
+                "content": "Launch date | July 23, 1999, 04:30:59.984 UTC\nThe telescope is named after the Nobel Prize-winning Indian-American astrophysicist Subrahmanyan Chandrasekhar.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H-MH-12",
+      "query": "Identify the Geneva-born Red Cross founder who shared the first Nobel Peace Prize, then the Paris-born individual who shared that same award. Give their names and birth years, and the co-award year. Find the first Nobel Peace Prize year for the Geneva-based International Committee itself, not the year of the joint award with the League. Give the absolute gap between the two birth years and the number of calendar years from the co-award to the Committee's first award.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "Nobel Prize laureates, awards and biographies",
+                "url": "https://api.nobelprize.org/v1/laureate.json",
+                "date": null,
+                "trust": 0.93,
+                "why": "Nobel Prize laureates, awards and biographies"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://api.nobelprize.org/v1/laureate.json",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "561d31ad214e",
+                    "title": "Nobel awards and calendar years · peace 1901",
+                    "kind": "table",
+                    "tokens": 121
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "561d31ad214e",
+                "kind": "table",
+                "content": "peace 1901\nHenry Dunant | born 1828, Geneva, Switzerland | \"for his humanitarian efforts to help wounded soldiers and create international understanding\"\nFrédéric Passy | born 1822, Paris, France | \"for his lifelong work for international peace conferences, diplomacy and arbitration\"\nBirth years span 1828 - 1822 = 6 years\npeace 1917\nInternational Committee of the Red Cross |  | \"for the efforts to take care of wounded soldiers and prisoners of war and their families\"\nAward years 1917 - 1901 = 16 years",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2-16",
+      "query": "According to the accepted Python enhancement proposal for generic standard collections, which Python version first made the listed built-ins generic at runtime, and which earlier version supported the future import for using that syntax in annotations? Use the proposal that makes the change, not the original type-hints proposal.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "PEP 585 – Type Hinting Generics In Standard Collections builtins runtime annotations",
+                "url": "https://peps.python.org/pep-0585/",
+                "date": null,
+                "trust": 0.93,
+                "why": "PEP 585 – Type Hinting Generics In Standard Collections builtins runtime annotations"
+              },
+              {
+                "title": "PEP 695 – Type Parameter Syntax generic type alias statement TypeAliasType",
+                "url": "https://peps.python.org/pep-0695/",
+                "date": null,
+                "trust": 0.93,
+                "why": "PEP 695 – Type Parameter Syntax generic type alias statement TypeAliasType"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://peps.python.org/pep-0585/",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "942a221fb759",
+                    "title": "Implementation",
+                    "kind": "section",
+                    "tokens": 331
+                  },
+                  {
+                    "slice_id": "c4d6549b91dd",
+                    "title": "Disallowing instantiation of parameterized types",
+                    "kind": "section",
+                    "tokens": 159
+                  },
+                  {
+                    "slice_id": "e172f74376e2",
+                    "title": "Do nothing",
+                    "kind": "section",
+                    "tokens": 98
+                  },
+                  {
+                    "slice_id": "24d5274da5ca",
+                    "title": "PEP 585 – Type Hinting Generics In Standard Collections",
+                    "kind": "section",
+                    "tokens": 206
+                  },
+                  {
+                    "slice_id": "3231325e9ae7",
+                    "title": "Backwards compatibility",
+                    "kind": "section",
+                    "tokens": 91
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "942a221fb759",
+                "kind": "section",
+                "content": "Starting with Python 3.7, when from __future__ import annotations is used, function and variable annotations can parameterize standard collections directly. Example:\nfrom __future__ import annotations\n\ndef find(haystack: dict[str, list[int]]) -> int:\n    ...\nUsefulness of this syntax before PEP 585 is limited as external tooling like Mypy does not recognize standard collections as generic. Moreover, certain features of typing like type aliases or casting require putting types outside of annotations, in runtime context. While these are relatively less common than type annotations, it’s important to allow using the same type syntax in all contexts. This is why starting with Python 3.9, the following collections become generic using __class_getitem__() to parameterize contained types:\ntuple  # typing.Tuple\nlist  # typing.List\ndict  # typing.Dict\nset  # typing.Set\nfrozenset  # typing.FrozenSet\ntype  # typing.Type\ncollections.deque\ncollections.defaultdict\ncollections.OrderedDict\nImporting those from typing is deprecated. Due to PEP 563 and the intention to minimize the runtime impact of typing, this deprecation will not generate DeprecationWarnings. Instead, type checkers may warn about such deprecated usage when the target version of the checked program is signalled to be Python 3.9 or newer. It’s recommended to allow for those warnings to be silenced on a project-wide basis.\nThe deprecated functionality may eventually be removed from the typing module. Removal will occur no sooner than Python 3.9’s end of life, scheduled for October 2025.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5-14",
+      "query": "As of June 1, 2025, on what dates did the two newest SQLite 3.x minor series first ship? Give both dates, newest first, and cite SQLite's official release logs for the x.y.0 releases, not a later maintenance patch.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "SQLite 3.50.0 release",
+                "url": "https://www.sqlite.org/releaselog/3_50_0.html",
+                "date": "2025-05-29",
+                "trust": 0.93,
+                "why": "SQLite 3.50.0 release — initial release 2025-05-29"
+              },
+              {
+                "title": "SQLite 3.49.0 release",
+                "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+                "date": "2025-02-06",
+                "trust": 0.93,
+                "why": "SQLite 3.49.0 release — initial release 2025-02-06"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://www.sqlite.org/releaselog/3_50_0.html",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "7fdc5040dc70",
+                    "title": "SQLite Release 3.50.0 On 2025-05-29",
+                    "kind": "section",
+                    "tokens": 100
+                  },
+                  {
+                    "slice_id": "b248fbdc813b",
+                    "title": "SQLite Release 3.50.0 On 2025-05-29 · SQLite Release 3.50.0 On 2025-05-29 Small. Fast. Reliable. Choose",
+                    "kind": "section",
+                    "tokens": 246
+                  },
+                  {
+                    "slice_id": "6d44a321b85a",
+                    "title": "SQLite Release 3.50.0 On 2025-05-29 · If the jsonb_set() or jsonb_replace() functions make a change in ",
+                    "kind": "section",
+                    "tokens": 351
+                  },
+                  {
+                    "slice_id": "a3153e30c852",
+                    "title": "SQLite Release 3.50.0 On 2025-05-29 · Add the sqlite3_setlk_timeout() interface which sets a separate t",
+                    "kind": "section",
+                    "tokens": 206
+                  },
+                  {
+                    "slice_id": "7dcd8627df11",
+                    "title": "Overview · Small. Fast. Reliable. Choose any three. Home Menu About Document",
+                    "kind": "section",
+                    "tokens": 37
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "7fdc5040dc70",
+                "kind": "section",
+                "content": "SQLite Release 3.50.0 On 2025-05-29 — 2025-05-29\nSQLite Release 3.50.0 On 2025-05-29\nSmall. Fast. Reliable. Choose any three. Home\nMenu\nAbout\nDocumentation\nDownload\nLicense\nSupport\nPurchase\n\nSearch Add the sqlite3_setlk_timeout() interface which sets a separate timeout,\n    distinct from the sqlite3_busy_timeout(), for blocking locks on builds\n   ",
+                "date": "2025-05-29",
+                "warnings": []
+              }
+            },
+            {
+              "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "ac070b261b7a",
+                    "title": "SQLite Release 3.49.0 On 2025-02-06",
+                    "kind": "section",
+                    "tokens": 98
+                  },
+                  {
+                    "slice_id": "03e6c8b3e769",
+                    "title": "SQLite Release 3.49.0 On 2025-02-06 · SQLite Release 3.49.0 On 2025-02-06 Small. Fast. Reliable. Choose",
+                    "kind": "section",
+                    "tokens": 422
+                  },
+                  {
+                    "slice_id": "f1dae5772d26",
+                    "title": "SQLite Release 3.49.0 On 2025-02-06 · SQLITE_SOURCE_ID: 2025-02-06 11:55:18 4a7dd425dc2a0e5082a9049c9b4",
+                    "kind": "section",
+                    "tokens": 140
+                  },
+                  {
+                    "slice_id": "b8453b369831",
+                    "title": "Overview · Small. Fast. Reliable. Choose any three. Home Menu About Document",
+                    "kind": "section",
+                    "tokens": 37
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "ac070b261b7a",
+                "kind": "section",
+                "content": "SQLite Release 3.49.0 On 2025-02-06 — 2025-02-06\nSQLite Release 3.49.0 On 2025-02-06\nSmall. Fast. Reliable. Choose any three. Home\nMenu\nAbout\nDocumentation\nDownload\nLicense\nSupport\nPurchase\n\nSearch Enhancements to the query planner:\n     \n Improve the query-time index optimization so that it works on\n          WITHOUT ROWID tables.\n      Better qu",
+                "date": "2025-02-06",
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B6-1",
+      "query": "Which job queue should we use for about 10,000 small jobs a day on one server? I want a choice that rests on a real test.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "X (social network)",
+                "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+                "date": null,
+                "trust": 0.7,
+                "why": "decided that the system needed re-engineering. From spring 2007 to 2008,[timeframe?] the messages were handled by a Ruby persistent queue server called"
+              },
+              {
+                "title": "List of -gate scandals and controversies",
+                "url": "https://en.wikipedia.org/wiki/List_of_-gate_scandals_and_controversies",
+                "date": null,
+                "trust": 0.7,
+                "why": "The Society for the Promotion of Good Grammar, said that no one should aspire to write with cliches and that although they do help to get a lot of complicated"
+              },
+              {
+                "title": "2000s",
+                "url": "https://en.wikipedia.org/wiki/2000s",
+                "date": null,
+                "trust": 0.7,
+                "why": "and which we see every day on Fox News, with all its concomitant effects on American public life – that fierce hostility between right and left that never"
+              },
+              {
+                "title": "Economic impact of the COVID-19 pandemic",
+                "url": "https://en.wikipedia.org/wiki/Economic_impact_of_the_COVID-19_pandemic",
+                "date": null,
+                "trust": 0.7,
+                "why": "doubled. A job reports validated the decline after indicating that three million jobs were added in June 2020, compared to the 20 million jobs lost throughout"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://en.wikipedia.org/wiki/X_%28social_network%29",
+              "inspect": {
+                "outline": [
+                  {
+                    "slice_id": "1c08839e0a80",
+                    "title": "Implementation",
+                    "kind": "section",
+                    "tokens": 342
+                  },
+                  {
+                    "slice_id": "f4b7eef88dec",
+                    "title": "Community Notes",
+                    "kind": "section",
+                    "tokens": 382
+                  },
+                  {
+                    "slice_id": "00cf1518fd2d",
+                    "title": "Open source",
+                    "kind": "section",
+                    "tokens": 376
+                  },
+                  {
+                    "slice_id": "703683ddb567",
+                    "title": "Education",
+                    "kind": "section",
+                    "tokens": 219
+                  },
+                  {
+                    "slice_id": "70856497d2f3",
+                    "title": "Criticism",
+                    "kind": "section",
+                    "tokens": 338
+                  }
+                ],
+                "warnings": []
+              },
+              "open": {
+                "slice_id": "1c08839e0a80",
+                "kind": "section",
+                "content": "From spring 2007 to 2008,[timeframe?] the messages were handled by a Ruby persistent queue server called Starling. Since 2009, implementation has been gradually replaced with software written in Scala. The switch from Ruby to Scala and the JVM has given Twitter a performance boost from 200 to 300 requests per second per host to around 10,000–20,000 requests per second per host. This boost was greater than the 10x improvement that Twitter's engineers envisioned when starting the switch. The continued development of Twitter has also involved a switch from monolithic development of a single app to an architecture where different services are built independently and joined through remote procedure calls.\nAs of April 6, 2011, Twitter engineers confirmed that they had switched away from their Ruby on Rails search stack to a Java server they call Blender. Individual tweets are registered under unique IDs called snowflakes, and geolocation data is added using 'Rockdove'. The URL shortener t.co then checks for a spam link and shortens the URL. Next, the tweets are stored in a MySQL database using Gizzard, and the user receives an acknowledgement that the tweets were sent. Tweets are then sent to search engines via the Firehose API. The process is managed by FlockDB and takes an average of 350 ms. On August 16, 2013, Raffi Krikorian, Twitter's vice president of platform engineering, shared in a blog post that the company's infrastructure handled almost 143,000 tweets per second during that week, setting a new record. Krikorian explained that Twitter achieved this record by blending its homegrown and open source technologies.",
+                "date": null,
+                "warnings": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5-07",
+      "query": "How many papers were accepted to the main conference at the most recent ACL, and how many were accepted to the main conference at the edition before? Cite both proceedings front matter.",
+      "attempts": [
+        {
+          "role": null,
+          "find": {
+            "results": [
+              {
+                "title": "ACL 2026 proceedings front matter",
+                "url": "https://aclanthology.org/2026.acl-long.0.pdf",
+                "date": null,
+                "trust": 0.93,
+                "why": "2026 main conference proceedings, front matter"
+              },
+              {
+                "title": "ACL 2025 proceedings front matter",
+                "url": "https://aclanthology.org/2025.acl-long.0.pdf",
+                "date": null,
+                "trust": 0.93,
+                "why": "2025 main conference proceedings, front matter"
+              }
+            ]
+          },
+          "pages": [
+            {
+              "url": "https://aclanthology.org/2026.acl-long.0.pdf",
+              "inspect": {
+                "error": {
+                  "code": "TimeoutError",
+                  "message": ""
+                }
+              }
+            },
+            {
+              "url": "https://aclanthology.org/2025.acl-long.0.pdf",
+              "inspect": {
+                "error": {
+                  "code": "TimeoutError",
+                  "message": ""
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
