@@ -1,0 +1,352 @@
+{
+  "baseline": "a626d2d",
+  "mode": "Local BM25 over identical public Python HTML snapshots",
+  "tokenizer": "cl100k_base",
+  "full_page_tokens": 106688,
+  "before": 59374,
+  "after": 8377,
+  "vs_before_pct": 85.89,
+  "vs_page_pct": 92.15,
+  "cases": [
+    {
+      "name": "pathlib",
+      "url": "https://docs.python.org/3/library/pathlib.html",
+      "query": "empty pathsegments assumed",
+      "target": "current directory",
+      "extracted_tokens": 13124,
+      "before": {
+        "tokens": {
+          "find": 552,
+          "inspect": 10284,
+          "open": 193
+        },
+        "total": 11029,
+        "fact_found": true,
+        "links": 5,
+        "outline": 202,
+        "quote": "When pathsegments is empty or consists only of empty strings, the current directory is assumed:"
+      },
+      "after": {
+        "tokens": {
+          "find": 319,
+          "inspect": 278,
+          "open": 194
+        },
+        "total": 791,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "When pathsegments is empty or consists only of empty strings, the current directory is assumed:"
+      },
+      "reduction_vs_before": 92.83,
+      "reduction_vs_page": 93.97,
+      "sha256": "4b28aeae8f0e3310a88b0293b7637f3ea5835e677becb660ecc6b2b101ea7a03"
+    },
+    {
+      "name": "logging",
+      "url": "https://docs.python.org/3/library/logging.html",
+      "query": "root logger created level",
+      "target": "level WARNING",
+      "extracted_tokens": 10598,
+      "before": {
+        "tokens": {
+          "find": 525,
+          "inspect": 2797,
+          "open": 664
+        },
+        "total": 3986,
+        "fact_found": false,
+        "links": 5,
+        "outline": 54,
+        "quote": "When a logger is created, the level is set to NOTSET (which causes all messages to be processed when the logger is the root logger, or delegation to the parent when the logger is a non-root logger)."
+      },
+      "after": {
+        "tokens": {
+          "find": 320,
+          "inspect": 268,
+          "open": 216
+        },
+        "total": 804,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "Note that the root logger is created with level WARNING."
+      },
+      "reduction_vs_before": 79.83,
+      "reduction_vs_page": 92.41,
+      "sha256": "67740cf6c8c6bebd301214e79015408d3ce59a569866fda3c7c0a96851837436"
+    },
+    {
+      "name": "sqlite3",
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "query": "INSERT statement implicitly opens",
+      "target": "transaction",
+      "extracted_tokens": 15313,
+      "before": {
+        "tokens": {
+          "find": 580,
+          "inspect": 8811,
+          "open": 223
+        },
+        "total": 9614,
+        "fact_found": true,
+        "links": 5,
+        "outline": 178,
+        "quote": "The INSERT statement implicitly opens a transaction, which needs to be committed before changes are saved in the database (see Transaction control for details)."
+      },
+      "after": {
+        "tokens": {
+          "find": 324,
+          "inspect": 261,
+          "open": 216
+        },
+        "total": 801,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "The INSERT statement implicitly opens a transaction, which needs to be committed before changes are saved in the database (see Transaction control for details)."
+      },
+      "reduction_vs_before": 91.67,
+      "reduction_vs_page": 94.77,
+      "sha256": "ae2d9d8034efd7adcc63cfaf28643e12437692ce759e0136ae5e2155e1f71385"
+    },
+    {
+      "name": "itertools",
+      "url": "https://docs.python.org/3/library/itertools.html",
+      "query": "iterator returns accumulated sums",
+      "target": "binary functions",
+      "extracted_tokens": 9591,
+      "before": {
+        "tokens": {
+          "find": 543,
+          "inspect": 3765,
+          "open": 297
+        },
+        "total": 4605,
+        "fact_found": true,
+        "links": 5,
+        "outline": 73,
+        "quote": "Make an iterator that returns accumulated sums or accumulated results from other binary functions."
+      },
+      "after": {
+        "tokens": {
+          "find": 327,
+          "inspect": 280,
+          "open": 258
+        },
+        "total": 865,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "Make an iterator that returns accumulated sums or accumulated results from other binary functions."
+      },
+      "reduction_vs_before": 81.22,
+      "reduction_vs_page": 90.98,
+      "sha256": "acfb8edd8475163047b52984c84eaa2cc807f9fd6531a63942c53bbf6a041194"
+    },
+    {
+      "name": "shutil",
+      "url": "https://docs.python.org/3/library/shutil.html",
+      "query": "disk usage statistics attributes",
+      "target": "total, used and free",
+      "extracted_tokens": 7340,
+      "before": {
+        "tokens": {
+          "find": 492,
+          "inspect": 2441,
+          "open": 688
+        },
+        "total": 3621,
+        "fact_found": true,
+        "links": 5,
+        "outline": 49,
+        "quote": "Return disk usage statistics about the given path as a named tuple with the attributes total, used and free, which are the amount of total, used and free space, in bytes."
+      },
+      "after": {
+        "tokens": {
+          "find": 311,
+          "inspect": 268,
+          "open": 282
+        },
+        "total": 861,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "Return disk usage statistics about the given path as a named tuple with the attributes total, used and free, which are the amount of total, used and free space, in bytes."
+      },
+      "reduction_vs_before": 76.22,
+      "reduction_vs_page": 88.27,
+      "sha256": "19f21f630fb1cf95488b39854ea4aa4a7a75cdb9cef184bb2cfa55cb758b30a6"
+    },
+    {
+      "name": "subprocess",
+      "url": "https://docs.python.org/3/library/subprocess.html",
+      "query": "negative value child terminated",
+      "target": "signal N",
+      "extracted_tokens": 11989,
+      "before": {
+        "tokens": {
+          "find": 523,
+          "inspect": 4985,
+          "open": 686
+        },
+        "total": 6194,
+        "fact_found": true,
+        "links": 5,
+        "outline": 99,
+        "quote": "A negative value -N indicates that the child was terminated by signal N (POSIX only)."
+      },
+      "after": {
+        "tokens": {
+          "find": 322,
+          "inspect": 270,
+          "open": 242
+        },
+        "total": 834,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "A negative value -N indicates that the child was terminated by signal N (POSIX only)."
+      },
+      "reduction_vs_before": 86.54,
+      "reduction_vs_page": 93.04,
+      "sha256": "3f6947dd373ac01fc66582f7c0ab8b3ad5d836f8ae7027dfc0721e37d3ab4d50"
+    },
+    {
+      "name": "zipfile",
+      "url": "https://docs.python.org/3/library/zipfile.html",
+      "query": "multipart ZIP files",
+      "target": "does not handle multipart",
+      "extracted_tokens": 6982,
+      "before": {
+        "tokens": {
+          "find": 510,
+          "inspect": 2306,
+          "open": 668
+        },
+        "total": 3484,
+        "fact_found": true,
+        "links": 5,
+        "outline": 47,
+        "quote": "This module does not handle multipart ZIP files."
+      },
+      "after": {
+        "tokens": {
+          "find": 317,
+          "inspect": 283,
+          "open": 243
+        },
+        "total": 843,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "This module does not handle multipart ZIP files."
+      },
+      "reduction_vs_before": 75.8,
+      "reduction_vs_page": 87.93,
+      "sha256": "5b068244ca197045cff79f4b0328cb9bd6c2e48c37599d2c206592c0b548f005"
+    },
+    {
+      "name": "datetime",
+      "url": "https://docs.python.org/3/library/datetime.html",
+      "query": "timedelta object represents",
+      "target": "duration",
+      "extracted_tokens": 21096,
+      "before": {
+        "tokens": {
+          "find": 532,
+          "inspect": 8347,
+          "open": 266
+        },
+        "total": 9145,
+        "fact_found": true,
+        "links": 5,
+        "outline": 170,
+        "quote": "A timedelta object represents a duration, the difference between two datetime or date instances."
+      },
+      "after": {
+        "tokens": {
+          "find": 322,
+          "inspect": 290,
+          "open": 271
+        },
+        "total": 883,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "A timedelta object represents a duration, the difference between two datetime or date instances."
+      },
+      "reduction_vs_before": 90.34,
+      "reduction_vs_page": 95.81,
+      "sha256": "1236b1ca5f4333e0f4cc71f2ce78313bcf3bc38a66d66d568045fe6e33814760"
+    },
+    {
+      "name": "csv",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "query": "spaces immediately following delimiter",
+      "target": "ignored",
+      "extracted_tokens": 4719,
+      "before": {
+        "tokens": {
+          "find": 508,
+          "inspect": 2554,
+          "open": 513
+        },
+        "total": 3575,
+        "fact_found": true,
+        "links": 5,
+        "outline": 52,
+        "quote": "When True, spaces immediately following the delimiter are ignored."
+      },
+      "after": {
+        "tokens": {
+          "find": 320,
+          "inspect": 266,
+          "open": 259
+        },
+        "total": 845,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "When True, spaces immediately following the delimiter are ignored."
+      },
+      "reduction_vs_before": 76.36,
+      "reduction_vs_page": 82.09,
+      "sha256": "759d727b3a7246c069eb278875185d7ec70444375fc822ee9c7d91a41ddcd5fa"
+    },
+    {
+      "name": "json",
+      "url": "https://docs.python.org/3/library/json.html",
+      "query": "ignores name-value pair",
+      "target": "last name-value pair",
+      "extracted_tokens": 5936,
+      "before": {
+        "tokens": {
+          "find": 602,
+          "inspect": 3282,
+          "open": 237
+        },
+        "total": 4121,
+        "fact_found": true,
+        "links": 5,
+        "outline": 66,
+        "quote": "By default, this module does not raise an exception; instead, it ignores all but the last name-value pair for a given name:"
+      },
+      "after": {
+        "tokens": {
+          "find": 332,
+          "inspect": 279,
+          "open": 239
+        },
+        "total": 850,
+        "fact_found": true,
+        "links": 3,
+        "outline": 3,
+        "quote": "By default, this module does not raise an exception; instead, it ignores all but the last name-value pair for a given name:"
+      },
+      "reduction_vs_before": 79.37,
+      "reduction_vs_page": 85.68,
+      "sha256": "3ce757715ad9309fea420bd235bc08b571c4e6346ebec07b45349273ea4e2aba"
+    }
+  ]
+}

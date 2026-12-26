@@ -1,0 +1,1177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SliceSearch | POST /find test results</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f8;color:#162c43;font:16px/1.5 system-ui;margin:0}main{max-width:1180px;margin:auto;padding:28px 4% 60px}header{background:#102e45;color:white;padding:30px;border-radius:16px}h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:12px 0}small{color:#4d6479}header small{color:#9de4d4;letter-spacing:1px}h2{margin:28px 0 6px}p{margin:8px 0 16px}header p{margin:0}a{color:#056a68}nav{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0}details,article{background:white;border:1px solid #d9e3ea;border-radius:9px;margin-bottom:6px}summary{cursor:pointer;padding:13px 14px;display:grid;grid-template-columns:46px 1.2fr 1.9fr 54px 66px;align-items:center;gap:12px;font-size:14px}summary:hover,details[open] summary{background:#e6f5f2}summary b{color:#146768}summary strong{font-weight:600}summary span{overflow-wrap:anywhere}em{background:#d8f5ea;color:#105c49;font-style:normal;padding:3px 6px;border-radius:4px;text-align:center}.error{background:#fff0d9;color:#814309}section{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px}section div{min-width:0}pre{background:#f1f5f8;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;border-radius:6px}article{padding:14px;flex:1}aside{display:flex;gap:10px}article b{display:block;font-size:19px}article small{color:#006862}code{font-size:14px}footer{padding-top:20px;color:#486176} @media(max-width:750px){section{grid-template-columns:1fr}summary{grid-template-columns:42px 1fr 60px}summary span{grid-row:2;grid-column:1/3}aside{flex-direction:column}}@media print{details{break-inside:avoid}nav{display:none}}
+</style><main><header><small>SLICESEARCH &nbsp; / &nbsp; OFFLINE DEMO &nbsp; / &nbsp; e7ff706</small><h1>POST /find test results</h1><p>31 of 31 checks passed &nbsp; &middot; &nbsp; 22 successful requests &nbsp; &middot; &nbsp; 9 expected validation errors</p></header>
+<h2>Same query, different first result</h2><p>F05&ndash;F07 all search for <b>ExampleCloud</b>. Only the role changes. The first result is shown below.</p><aside><article><small>F05 &nbsp; DEVELOPER</small><b>API docs</b></article><article><small>F06 &nbsp; SALES</small><b>Pricing</b></article><article><small>F07 &nbsp; SECURITY</small><b>Security advisory</b></article></aside><h2>Compare your run</h2><p>Expand a row, copy its request into <a href="http://127.0.0.1:8000/docs#/default/find_route_find_post">Swagger UI</a> with offline mode on, then click <b>Execute</b>. Compare the HTTP code and result order or validation message. Processing time varies. Each row shows the actual output, with the highest-ranked page first.</p><nav><a href="#Role">Role</a><a href="#Freshness">Freshness</a><a href="#Query">Query</a><a href="#Validation">Validation</a></nav><h2 id="Role">Role</h2><p>F01 through F04 use the same upload question. The security advisory ranks lower there because it lacks the word "limits".</p><details><summary><b>+ F01</b><strong>General<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;general&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 10,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F02</b><strong>Developer<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F03</b><strong>Sales<br><small>ExampleCloud upload limits</small></strong><span>Pricing &rarr; API docs &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;sales&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; sales term: pricing&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F04</b><strong>Security<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;security&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload; security term: advisory&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F05</b><strong>Developer<br><small>ExampleCloud</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud&quot;,
+  &quot;role&quot;: &quot;developer&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F06</b><strong>Sales<br><small>ExampleCloud</small></strong><span>Pricing &rarr; API docs &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud&quot;,
+  &quot;role&quot;: &quot;sales&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud; sales term: pricing&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F07</b><strong>Security<br><small>ExampleCloud</small></strong><span>Security advisory &rarr; API docs &rarr; Pricing</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud&quot;,
+  &quot;role&quot;: &quot;security&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud security advisory&quot;,
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud; security term: advisory&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud&quot;
+    }
+  ]
+}</pre></div></section></details><h2 id="Freshness">Freshness</h2><p>Compare with F02. All sample dates are unknown, so these checks confirm that undated pages remain eligible. Testing the date bonus requires dated pages.</p><details><summary><b>+ F08</b><strong>Day<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;day&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F09</b><strong>Week<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;week&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F10</b><strong>Month<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;month&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F11</b><strong>Year<br><small>ExampleCloud upload limits</small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;year&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><h2 id="Query">Query</h2><p>Omitted settings default to general and any. A valid search with no matching terms returns HTTP 200 and NO_RESULTS.</p><details><summary><b>+ F12</b><strong>Defaults<br><small></small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F13</b><strong>Trim spaces<br><small></small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;  upload limits  &quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.5,
+      &quot;reason&quot;: &quot;Search relevance 50%; matched upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F14</b><strong>Uppercase<br><small></small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;UPLOAD LIMITS&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;UPLOAD LIMITS&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.5,
+      &quot;reason&quot;: &quot;Search relevance 50%; matched upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F15</b><strong>Punctuation<br><small></small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;Upload, limits?&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;Upload, limits?&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched limits, upload; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.5,
+      &quot;reason&quot;: &quot;Search relevance 50%; matched upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F16</b><strong>Rate-limit query<br><small></small></strong><span>API docs &rarr; Pricing &rarr; Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;rate limits for files&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud API documentation&quot;,
+    &quot;ExampleCloud pricing&quot;,
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;rate limits for files&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched files, for, limits, rate; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.25,
+      &quot;reason&quot;: &quot;Search relevance 25%; matched limits&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.25,
+      &quot;reason&quot;: &quot;Search relevance 25%; matched for&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F17</b><strong>Only pricing<br><small></small></strong><span>Pricing</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;monthly pricing&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud pricing&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;monthly pricing&quot;,
+  &quot;total_results&quot;: 1,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched monthly, pricing&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F18</b><strong>Only advisory<br><small></small></strong><span>Security advisory</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;security patch&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [
+    &quot;ExampleCloud security advisory&quot;
+  ],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;security patch&quot;,
+  &quot;total_results&quot;: 1,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched patch, security&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary><b>+ F19</b><strong>No matching words<br><small></small></strong><span>No results</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;galaxy nebula&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ],
+  &quot;processing_time_ms&quot;: 0,
+  &quot;query&quot;: &quot;galaxy nebula&quot;,
+  &quot;total_results&quot;: 0,
+  &quot;results&quot;: []
+}</pre></div></section></details><details><summary><b>+ F20</b><strong>Symbols only<br><small></small></strong><span>No results</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;???&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ],
+  &quot;processing_time_ms&quot;: 0,
+  &quot;query&quot;: &quot;???&quot;,
+  &quot;total_results&quot;: 0,
+  &quot;results&quot;: []
+}</pre></div></section></details><details><summary><b>+ F21</b><strong>One character<br><small></small></strong><span>No results</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;x&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ],
+  &quot;processing_time_ms&quot;: 0,
+  &quot;query&quot;: &quot;x&quot;,
+  &quot;total_results&quot;: 0,
+  &quot;results&quot;: []
+}</pre></div></section></details><details><summary><b>+ F22</b><strong>500 characters<br><small></small></strong><span>No results</span><em class="">200</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 200,
+  &quot;titles&quot;: [],
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ]
+}</pre></div><div><b>Actual response &middot; HTTP 200</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;NO_RESULTS&quot;
+  ],
+  &quot;processing_time_ms&quot;: 0,
+  &quot;query&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
+  &quot;total_results&quot;: 0,
+  &quot;results&quot;: []
+}</pre></div></section></details><h2 id="Validation">Validation</h2><p>Each invalid request should return HTTP 422 and identify the offending field. A rejection counts as a pass here.</p><details><summary><b>+ F23</b><strong>Missing query<br><small></small></strong><span>body.query: Field required</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;query&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.query: Field required&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F24</b><strong>Empty query<br><small></small></strong><span>body.query: String should have at least 1 character</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;query&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.query: String should have at least 1 character&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F25</b><strong>Whitespace only<br><small></small></strong><span>body.query: String should have at least 1 character</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;   &quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;query&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.query: String should have at least 1 character&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F26</b><strong>Null query<br><small></small></strong><span>body.query: Input should be a valid string</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: null
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;query&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.query: Input should be a valid string&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F27</b><strong>Numeric query<br><small></small></strong><span>body.query: Input should be a valid string</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: 42
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;query&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.query: Input should be a valid string&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F28</b><strong>501 characters<br><small></small></strong><span>body.query: String should have at most 500 characters</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;query&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.query: String should have at most 500 characters&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F29</b><strong>Invalid role<br><small></small></strong><span>body.role: Input should be &#x27;general&#x27;, &#x27;developer&#x27;, &#x27;security&#x27; or &#x27;sales&#x27;</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;admin&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;role&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.role: Input should be &#x27;general&#x27;, &#x27;developer&#x27;, &#x27;security&#x27; or &#x27;sales&#x27;&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F30</b><strong>Invalid freshness<br><small></small></strong><span>body.freshness: Input should be &#x27;any&#x27;, &#x27;day&#x27;, &#x27;week&#x27;, &#x27;month&#x27; or &#x27;year&#x27;</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;freshness&quot;: &quot;decade&quot;
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;freshness&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.freshness: Input should be &#x27;any&#x27;, &#x27;day&#x27;, &#x27;week&#x27;, &#x27;month&#x27; or &#x27;year&#x27;&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><details><summary><b>+ F31</b><strong>Unexpected field<br><small></small></strong><span>body.limit: Extra inputs are not permitted</span><em class="error">422</em><b>Pass</b></summary>
+<section><div><b>Request for Swagger</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;limit&quot;: 2
+}</pre><b>Expected checks</b><pre>{
+  &quot;status&quot;: 422,
+  &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+  &quot;field&quot;: &quot;limit&quot;
+}</pre></div><div><b>Actual response &middot; HTTP 422</b><pre>{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;body.limit: Extra inputs are not permitted&quot;,
+    &quot;suggestion&quot;: &quot;Check the request format in /docs.&quot;
+  }
+}</pre></div></section></details><footer>FastAPI in-process HTTP tests &middot; 2026-12-26T08:56:09 UTC<br>Three fictional pages. No live Tavily calls. Scores and URLs are included in the expanded responses.</footer></main></html>

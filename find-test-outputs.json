@@ -1,0 +1,1459 @@
+{
+  "endpoint": "POST /find",
+  "mode": "Offline demo via FastAPI ASGI transport",
+  "commit": "e7ff706",
+  "utc": "2026-12-26T08:56:09.929128+00:00",
+  "cases": [
+    {
+      "id": "F01",
+      "group": "Role",
+      "test": "general",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "general",
+        "freshness": "any"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 10,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "group": "Role",
+      "test": "developer",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "developer",
+        "freshness": "any"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "group": "Role",
+      "test": "sales",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "sales",
+        "freshness": "any"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud pricing",
+          "ExampleCloud API documentation",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; sales term: pricing"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "group": "Role",
+      "test": "security",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "security",
+        "freshness": "any"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload; security term: advisory"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "group": "Role",
+      "test": "Equal term coverage",
+      "request": {
+        "query": "ExampleCloud",
+        "role": "developer"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud; documentation host; developer term: api"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "group": "Role",
+      "test": "Equal term coverage",
+      "request": {
+        "query": "ExampleCloud",
+        "role": "sales"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud pricing",
+          "ExampleCloud API documentation",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud; sales term: pricing"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud; documentation host"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F07",
+      "group": "Role",
+      "test": "Equal term coverage",
+      "request": {
+        "query": "ExampleCloud",
+        "role": "security"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud security advisory",
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud; security term: advisory"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud; documentation host"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F08",
+      "group": "Freshness",
+      "test": "Undated pages",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "developer",
+        "freshness": "day"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F09",
+      "group": "Freshness",
+      "test": "Undated pages",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "developer",
+        "freshness": "week"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F10",
+      "group": "Freshness",
+      "test": "Undated pages",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "developer",
+        "freshness": "month"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F11",
+      "group": "Freshness",
+      "test": "Undated pages",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "developer",
+        "freshness": "year"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F12",
+      "group": "Query",
+      "test": "Defaults",
+      "request": {
+        "query": "ExampleCloud upload limits"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "ExampleCloud upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.6667,
+            "reason": "Search relevance 67%; matched examplecloud, upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F13",
+      "group": "Query",
+      "test": "Trim spaces",
+      "request": {
+        "query": "  upload limits  "
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "upload limits",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched limits, upload; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.5,
+            "reason": "Search relevance 50%; matched upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F14",
+      "group": "Query",
+      "test": "Uppercase",
+      "request": {
+        "query": "UPLOAD LIMITS"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "UPLOAD LIMITS",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched limits, upload; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.5,
+            "reason": "Search relevance 50%; matched upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F15",
+      "group": "Query",
+      "test": "Punctuation",
+      "request": {
+        "query": "Upload, limits?"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "Upload, limits?",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched limits, upload; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched limits, upload"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.5,
+            "reason": "Search relevance 50%; matched upload"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F16",
+      "group": "Query",
+      "test": "Rate-limit query",
+      "request": {
+        "query": "rate limits for files"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud API documentation",
+          "ExampleCloud pricing",
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "rate limits for files",
+        "total_results": 3,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud API documentation",
+            "url": "https://docs.example.com/uploads",
+            "snippet": "Upload limits and rate limits for files.",
+            "date": null,
+            "trust_score": 65,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched files, for, limits, rate; documentation host"
+          },
+          {
+            "rank": 2,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.25,
+            "reason": "Search relevance 25%; matched limits"
+          },
+          {
+            "rank": 3,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 0.25,
+            "reason": "Search relevance 25%; matched for"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F17",
+      "group": "Query",
+      "test": "Only pricing",
+      "request": {
+        "query": "monthly pricing"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud pricing"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "monthly pricing",
+        "total_results": 1,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud pricing",
+            "url": "https://sales.example.com/uploads",
+            "snippet": "Upload limits by plan and monthly pricing.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched monthly, pricing"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F18",
+      "group": "Query",
+      "test": "Only advisory",
+      "request": {
+        "query": "security patch"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [
+          "ExampleCloud security advisory"
+        ],
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "DATE_UNKNOWN"
+        ],
+        "processing_time_ms": 1,
+        "query": "security patch",
+        "total_results": 1,
+        "results": [
+          {
+            "rank": 1,
+            "title": "ExampleCloud security advisory",
+            "url": "https://news.example.com/uploads",
+            "snippet": "Security patch for the upload service.",
+            "date": null,
+            "trust_score": 50,
+            "relevance_score": 1.0,
+            "reason": "Search relevance 100%; matched patch, security"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "F19",
+      "group": "Query",
+      "test": "No matching words",
+      "request": {
+        "query": "galaxy nebula"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [],
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ],
+        "processing_time_ms": 0,
+        "query": "galaxy nebula",
+        "total_results": 0,
+        "results": []
+      },
+      "passed": true
+    },
+    {
+      "id": "F20",
+      "group": "Query",
+      "test": "Symbols only",
+      "request": {
+        "query": "???"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [],
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ],
+        "processing_time_ms": 0,
+        "query": "???",
+        "total_results": 0,
+        "results": []
+      },
+      "passed": true
+    },
+    {
+      "id": "F21",
+      "group": "Query",
+      "test": "One character",
+      "request": {
+        "query": "x"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [],
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ],
+        "processing_time_ms": 0,
+        "query": "x",
+        "total_results": 0,
+        "results": []
+      },
+      "passed": true
+    },
+    {
+      "id": "F22",
+      "group": "Query",
+      "test": "500 characters",
+      "request": {
+        "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expected": {
+        "status": 200,
+        "titles": [],
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "success": true,
+        "warnings": [
+          "DEMO_DATA",
+          "NO_RESULTS"
+        ],
+        "processing_time_ms": 0,
+        "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "total_results": 0,
+        "results": []
+      },
+      "passed": true
+    },
+    {
+      "id": "F23",
+      "group": "Validation",
+      "test": "Missing query",
+      "request": {},
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "query"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.query: Field required",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F24",
+      "group": "Validation",
+      "test": "Empty query",
+      "request": {
+        "query": ""
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "query"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.query: String should have at least 1 character",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F25",
+      "group": "Validation",
+      "test": "Whitespace only",
+      "request": {
+        "query": "   "
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "query"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.query: String should have at least 1 character",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F26",
+      "group": "Validation",
+      "test": "Null query",
+      "request": {
+        "query": null
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "query"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.query: Input should be a valid string",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F27",
+      "group": "Validation",
+      "test": "Numeric query",
+      "request": {
+        "query": 42
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "query"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.query: Input should be a valid string",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F28",
+      "group": "Validation",
+      "test": "501 characters",
+      "request": {
+        "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "query"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.query: String should have at most 500 characters",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F29",
+      "group": "Validation",
+      "test": "Invalid role",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "role": "admin"
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "role"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.role: Input should be 'general', 'developer', 'security' or 'sales'",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F30",
+      "group": "Validation",
+      "test": "Invalid freshness",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "freshness": "decade"
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "freshness"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.freshness: Input should be 'any', 'day', 'week', 'month' or 'year'",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F31",
+      "group": "Validation",
+      "test": "Unexpected field",
+      "request": {
+        "query": "ExampleCloud upload limits",
+        "limit": 2
+      },
+      "expected": {
+        "status": 422,
+        "code": "VALIDATION_ERROR",
+        "field": "limit"
+      },
+      "status": 422,
+      "response": {
+        "success": false,
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "body.limit: Extra inputs are not permitted",
+          "suggestion": "Check the request format in /docs."
+        }
+      },
+      "passed": true
+    }
+  ]
+}

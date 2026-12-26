@@ -1,6 +1,8 @@
 # SliceSearch API v1.0
 
-Team specification for the three Produck calls. Verify the detailed fields against the benchmark when its schema is available.
+This document describes app.main:app. Its search results may include warnings, version_detected or freshness_status when a signal is available. A recent inspection can flag login walls or stripped instructions for a matching URL. Flags expire after 30 minutes and are local to one process.
+
+For the [official contract](https://hack.produck.dev/flame/benchmark), use app.flame:app on port 8787. Each request includes contract set to agent-search/1. Send query, nullable role and nullable freshness to /find. If present, freshness contains a positive max_age_days. Each result contains url, title, date, trust and why. Send url and query to /inspect. Choose a slice_id from outline, then send it with the same url to /open to retrieve kind, content, date and warnings. Supply the same authorized account when opening protected slices. See README.md for the local check.
 
 **Current behavior** — POST JSON with Content-Type `application/json`. /find uses Tavily or explicit offline demo mode. /inspect produces an outline and /open reads an immutable saved section. Demo mode restricts inspection to the three sample URLs. Invalid bodies return 422. The examples use fictional data. See [interactive docs](http://127.0.0.1:8000/docs) and [OpenAPI](http://127.0.0.1:8000/openapi.json) after starting the server.
 

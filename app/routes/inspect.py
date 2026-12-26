@@ -9,6 +9,7 @@ from app.routes import PageError
 from app.services import chunker, fetcher, parser
 from app.services.demo import sample_html
 from app.services.search import demo_enabled
+from app.services.signals import remember
 
 router = APIRouter()
 
@@ -18,16 +19,22 @@ def build_outline(payload, mode, page, html, start, full):
     if page is None:
         try:
             title, published, blocks, warnings = parser.parse(html)
+        except PageError as exc:
+            if mode == "live" and exc.code == "ACCESS_DENIED":
+                remember(url, ["LOGIN_REQUIRED", "LOGIN_SHELL_200"])
+            raise
         except RecursionError:
             raise PageError(422, "NO_CONTENT", "HTML nesting is too deep.") from None
         if mode == "demo":
             warnings.append("DEMO_DATA")
+        else:
+            remember(url, [w for w in warnings if w == "PROMPT_INJECTION_STRIPPED"])
         page = dict(title=title, date=published, warnings=warnings, sections=chunker.split_sections(blocks))
 
     sections = page["sections"]
     page_id, inspection = database.save_inspection(
         url=url, query=payload.query, title=page["title"], date=page["date"],
-        sections=sections, warnings=page["warnings"], page_id=page.get("id"), mode=mode + "-v2",
+        sections=sections, warnings=page["warnings"], page_id=page.get("id"), mode=mode + "-v3",
     )
     slices = [
         SliceSummary(slice_id=f"{inspection}_s{index:03d}", heading=s["heading"],
@@ -61,8 +68,13 @@ async def inspect_route(payload: InspectRequest, full: bool = False):
     start = perf_counter()
     mode = "demo" if demo_enabled() else "live"
     url = str(payload.url)
-    page = await run_in_threadpool(database.cached_page, url, mode + "-v2")
+    page = await run_in_threadpool(database.cached_page, url, mode + "-v3")
     html = None
     if page is None:
-        html = sample_html(url) if mode == "demo" else await fetcher.fetch(url)
+        try:
+            html = sample_html(url) if mode == "demo" else await fetcher.fetch(url)
+        except PageError as exc:
+            if mode == "live" and exc.code == "ACCESS_DENIED":
+                remember(url, ["LOGIN_REQUIRED" if exc.upstream_status == 401 else "ACCESS_DENIED"])
+            raise
     return await run_in_threadpool(build_outline, payload, mode, page, html, start, full)

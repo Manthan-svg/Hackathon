@@ -5,8 +5,8 @@ from fastapi import APIRouter, Query
 from fastapi.responses import JSONResponse
 
 from app.models import ErrorDetail, ErrorResponse, FindRequest, FindResponse
-from app.services.ranking import rank
-from app.services.search import SearchError, candidates
+from app.services.ranking import NOISE, rank, words
+from app.services.search import SearchError, candidates, demo_enabled
 
 router = APIRouter()
 
@@ -18,6 +18,10 @@ router = APIRouter()
 async def find_route(payload: FindRequest, limit: int = Query(3, ge=1, le=5)):
     """Return three ranked links by default. Use limit=5 for wider coverage."""
     start = perf_counter()
+    if not words(payload.query) - NOISE:
+        warnings = ["DEMO_DATA"] if demo_enabled() else []
+        return FindResponse(query=payload.query, results=[], total_results=0,
+                            warnings=warnings + ["NO_RESULTS"], processing_time_ms=0)
     try:
         items, warnings = await candidates(payload.query)
     except SearchError as exc:

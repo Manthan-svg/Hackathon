@@ -1,0 +1,577 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "method": "POST",
+  "mode": "ExampleCloud offline demo",
+  "generated_utc": "2026-12-26T09:13:04.382184+00:00",
+  "commit": "a626d2d",
+  "token_method": "cl100k_base on compact JSON per response, without headers or requests. Swagger numbers as displayed.",
+  "cases": [
+    {
+      "label": "Upload limits",
+      "source": "Swagger UI",
+      "steps": [
+        {
+          "endpoint": "/find",
+          "request": {
+            "query": "ExampleCloud upload limits",
+            "role": "developer",
+            "freshness": "any"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DEMO_DATA",
+              "DATE_UNKNOWN"
+            ],
+            "processing_time_ms": 29,
+            "query": "ExampleCloud upload limits",
+            "total_results": 3,
+            "results": [
+              {
+                "rank": 1,
+                "title": "ExampleCloud API documentation",
+                "url": "https://docs.example.com/uploads",
+                "snippet": "Upload limits and rate limits for files.",
+                "date": null,
+                "trust_score": 65,
+                "relevance_score": 1,
+                "reason": "Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api"
+              },
+              {
+                "rank": 2,
+                "title": "ExampleCloud pricing",
+                "url": "https://sales.example.com/uploads",
+                "snippet": "Upload limits by plan and monthly pricing.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 1,
+                "reason": "Search relevance 100%; matched examplecloud, limits, upload"
+              },
+              {
+                "rank": 3,
+                "title": "ExampleCloud security advisory",
+                "url": "https://news.example.com/uploads",
+                "snippet": "Security patch for the upload service.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 0.6667,
+                "reason": "Search relevance 67%; matched examplecloud, upload"
+              }
+            ]
+          },
+          "response_tokens": 222
+        },
+        {
+          "endpoint": "/inspect",
+          "request": {
+            "url": "https://docs.example.com/uploads",
+            "query": "ExampleCloud upload limits"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 93,
+            "url": "https://docs.example.com/uploads",
+            "title": "ExampleCloud API documentation",
+            "page_id": "pa07c9aa71ee44685ad5947e3b3eeff27",
+            "date": null,
+            "total_tokens": 66,
+            "total_slices": 3,
+            "recommended_slice_id": "i684af8d903ec4192926c8eff29c8a4a3_s002",
+            "slices": [
+              {
+                "slice_id": "i684af8d903ec4192926c8eff29c8a4a3_s001",
+                "heading": "Getting started",
+                "type": "text",
+                "token_count": 22,
+                "relevance_score": 0
+              },
+              {
+                "slice_id": "i684af8d903ec4192926c8eff29c8a4a3_s002",
+                "heading": "Upload limits",
+                "type": "text",
+                "token_count": 20,
+                "relevance_score": 0.6667
+              },
+              {
+                "slice_id": "i684af8d903ec4192926c8eff29c8a4a3_s003",
+                "heading": "Support",
+                "type": "text",
+                "token_count": 24,
+                "relevance_score": 0
+              }
+            ]
+          },
+          "response_tokens": 244
+        },
+        {
+          "endpoint": "/open",
+          "request": {
+            "url": "https://docs.example.com/uploads",
+            "slice_id": "i684af8d903ec4192926c8eff29c8a4a3_s002"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 13,
+            "url": "https://docs.example.com/uploads",
+            "page_id": "pa07c9aa71ee44685ad5947e3b3eeff27",
+            "slice_id": "i684af8d903ec4192926c8eff29c8a4a3_s002",
+            "heading": "Upload limits",
+            "type": "text",
+            "content": "The upload limit is 100 files per minute. Exceeding this limit returns HTTP 429.",
+            "evidence_status": "found",
+            "evidence": [
+              {
+                "quote": "The upload limit is 100 files per minute.",
+                "source_url": "https://docs.example.com/uploads",
+                "section": "Upload limits"
+              }
+            ],
+            "metrics": {
+              "original_tokens": 66,
+              "slice_tokens": 20,
+              "tokens_saved": 46,
+              "content_reduction_percent": 69.7
+            }
+          },
+          "response_tokens": 171
+        }
+      ],
+      "combined_response_tokens": 637
+    },
+    {
+      "label": "Pricing",
+      "source": "Local HTTP client",
+      "steps": [
+        {
+          "endpoint": "/find",
+          "request": {
+            "query": "ExampleCloud monthly pricing",
+            "role": "sales",
+            "freshness": "any"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DEMO_DATA",
+              "DATE_UNKNOWN"
+            ],
+            "processing_time_ms": 2,
+            "query": "ExampleCloud monthly pricing",
+            "total_results": 3,
+            "results": [
+              {
+                "rank": 1,
+                "title": "ExampleCloud pricing",
+                "url": "https://sales.example.com/uploads",
+                "snippet": "Upload limits by plan and monthly pricing.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 1.0,
+                "reason": "Search relevance 100%; matched examplecloud, monthly, pricing; sales term: pricing"
+              },
+              {
+                "rank": 2,
+                "title": "ExampleCloud API documentation",
+                "url": "https://docs.example.com/uploads",
+                "snippet": "Upload limits and rate limits for files.",
+                "date": null,
+                "trust_score": 65,
+                "relevance_score": 0.3333,
+                "reason": "Search relevance 33%; matched examplecloud; documentation host"
+              },
+              {
+                "rank": 3,
+                "title": "ExampleCloud security advisory",
+                "url": "https://news.example.com/uploads",
+                "snippet": "Security patch for the upload service.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 0.3333,
+                "reason": "Search relevance 33%; matched examplecloud"
+              }
+            ]
+          },
+          "response_tokens": 221
+        },
+        {
+          "endpoint": "/inspect",
+          "request": {
+            "url": "https://sales.example.com/uploads",
+            "query": "ExampleCloud monthly pricing"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 95,
+            "url": "https://sales.example.com/uploads",
+            "title": "ExampleCloud pricing",
+            "page_id": "p085f62e993e240ae8cee5a1a2c803220",
+            "date": null,
+            "total_tokens": 65,
+            "total_slices": 3,
+            "recommended_slice_id": "i9da8d4f4c17a4dcfbeca00eb139e2d67_s002",
+            "slices": [
+              {
+                "slice_id": "i9da8d4f4c17a4dcfbeca00eb139e2d67_s001",
+                "heading": "Getting started",
+                "type": "text",
+                "token_count": 22,
+                "relevance_score": 0.0
+              },
+              {
+                "slice_id": "i9da8d4f4c17a4dcfbeca00eb139e2d67_s002",
+                "heading": "Monthly pricing",
+                "type": "text",
+                "token_count": 19,
+                "relevance_score": 0.6667
+              },
+              {
+                "slice_id": "i9da8d4f4c17a4dcfbeca00eb139e2d67_s003",
+                "heading": "Support",
+                "type": "text",
+                "token_count": 24,
+                "relevance_score": 0.0
+              }
+            ]
+          },
+          "response_tokens": 255
+        },
+        {
+          "endpoint": "/open",
+          "request": {
+            "url": "https://sales.example.com/uploads",
+            "slice_id": "i9da8d4f4c17a4dcfbeca00eb139e2d67_s002"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 7,
+            "url": "https://sales.example.com/uploads",
+            "page_id": "p085f62e993e240ae8cee5a1a2c803220",
+            "slice_id": "i9da8d4f4c17a4dcfbeca00eb139e2d67_s002",
+            "heading": "Monthly pricing",
+            "type": "text",
+            "content": "Monthly pricing starts at $10 per account. The upload limit is 100 files per minute.",
+            "evidence_status": "found",
+            "evidence": [
+              {
+                "quote": "Monthly pricing starts at $10 per account.",
+                "source_url": "https://sales.example.com/uploads",
+                "section": "Monthly pricing"
+              }
+            ],
+            "metrics": {
+              "original_tokens": 65,
+              "slice_tokens": 19,
+              "tokens_saved": 46,
+              "content_reduction_percent": 70.77
+            }
+          },
+          "response_tokens": 171
+        }
+      ],
+      "combined_response_tokens": 647
+    },
+    {
+      "label": "Security",
+      "source": "Local HTTP client",
+      "steps": [
+        {
+          "endpoint": "/find",
+          "request": {
+            "query": "ExampleCloud security patch",
+            "role": "security",
+            "freshness": "any"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DEMO_DATA",
+              "DATE_UNKNOWN"
+            ],
+            "processing_time_ms": 1,
+            "query": "ExampleCloud security patch",
+            "total_results": 3,
+            "results": [
+              {
+                "rank": 1,
+                "title": "ExampleCloud security advisory",
+                "url": "https://news.example.com/uploads",
+                "snippet": "Security patch for the upload service.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 1.0,
+                "reason": "Search relevance 100%; matched examplecloud, patch, security; security term: advisory"
+              },
+              {
+                "rank": 2,
+                "title": "ExampleCloud API documentation",
+                "url": "https://docs.example.com/uploads",
+                "snippet": "Upload limits and rate limits for files.",
+                "date": null,
+                "trust_score": 65,
+                "relevance_score": 0.3333,
+                "reason": "Search relevance 33%; matched examplecloud; documentation host"
+              },
+              {
+                "rank": 3,
+                "title": "ExampleCloud pricing",
+                "url": "https://sales.example.com/uploads",
+                "snippet": "Upload limits by plan and monthly pricing.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 0.3333,
+                "reason": "Search relevance 33%; matched examplecloud"
+              }
+            ]
+          },
+          "response_tokens": 221
+        },
+        {
+          "endpoint": "/inspect",
+          "request": {
+            "url": "https://news.example.com/uploads",
+            "query": "ExampleCloud security patch"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 36,
+            "url": "https://news.example.com/uploads",
+            "title": "ExampleCloud security advisory",
+            "page_id": "p942953b964b64ca8835230ac5a060845",
+            "date": null,
+            "total_tokens": 63,
+            "total_slices": 3,
+            "recommended_slice_id": "i66dd56bfa704416e966fc4452fd424fb_s002",
+            "slices": [
+              {
+                "slice_id": "i66dd56bfa704416e966fc4452fd424fb_s001",
+                "heading": "Getting started",
+                "type": "text",
+                "token_count": 22,
+                "relevance_score": 0.0
+              },
+              {
+                "slice_id": "i66dd56bfa704416e966fc4452fd424fb_s002",
+                "heading": "Security patch",
+                "type": "text",
+                "token_count": 17,
+                "relevance_score": 0.6667
+              },
+              {
+                "slice_id": "i66dd56bfa704416e966fc4452fd424fb_s003",
+                "heading": "Support",
+                "type": "text",
+                "token_count": 24,
+                "relevance_score": 0.0
+              }
+            ]
+          },
+          "response_tokens": 229
+        },
+        {
+          "endpoint": "/open",
+          "request": {
+            "url": "https://news.example.com/uploads",
+            "slice_id": "i66dd56bfa704416e966fc4452fd424fb_s002"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 7,
+            "url": "https://news.example.com/uploads",
+            "page_id": "p942953b964b64ca8835230ac5a060845",
+            "slice_id": "i66dd56bfa704416e966fc4452fd424fb_s002",
+            "heading": "Security patch",
+            "type": "text",
+            "content": "The security patch updates the upload service. Version 2.1 includes the fix.",
+            "evidence_status": "found",
+            "evidence": [
+              {
+                "quote": "The security patch updates the upload service.",
+                "source_url": "https://news.example.com/uploads",
+                "section": "Security patch"
+              }
+            ],
+            "metrics": {
+              "original_tokens": 63,
+              "slice_tokens": 17,
+              "tokens_saved": 46,
+              "content_reduction_percent": 73.02
+            }
+          },
+          "response_tokens": 159
+        }
+      ],
+      "combined_response_tokens": 609
+    },
+    {
+      "label": "Unsupported claim",
+      "source": "Local HTTP client",
+      "steps": [
+        {
+          "endpoint": "/find",
+          "request": {
+            "query": "unlimited free upload limits",
+            "role": "developer",
+            "freshness": "any"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DEMO_DATA",
+              "DATE_UNKNOWN"
+            ],
+            "processing_time_ms": 1,
+            "query": "unlimited free upload limits",
+            "total_results": 3,
+            "results": [
+              {
+                "rank": 1,
+                "title": "ExampleCloud API documentation",
+                "url": "https://docs.example.com/uploads",
+                "snippet": "Upload limits and rate limits for files.",
+                "date": null,
+                "trust_score": 65,
+                "relevance_score": 0.5,
+                "reason": "Search relevance 50%; matched limits, upload; documentation host; developer term: api"
+              },
+              {
+                "rank": 2,
+                "title": "ExampleCloud pricing",
+                "url": "https://sales.example.com/uploads",
+                "snippet": "Upload limits by plan and monthly pricing.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 0.5,
+                "reason": "Search relevance 50%; matched limits, upload"
+              },
+              {
+                "rank": 3,
+                "title": "ExampleCloud security advisory",
+                "url": "https://news.example.com/uploads",
+                "snippet": "Security patch for the upload service.",
+                "date": null,
+                "trust_score": 50,
+                "relevance_score": 0.25,
+                "reason": "Search relevance 25%; matched upload"
+              }
+            ]
+          },
+          "response_tokens": 217
+        },
+        {
+          "endpoint": "/inspect",
+          "request": {
+            "url": "https://docs.example.com/uploads",
+            "query": "unlimited free upload limits"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA"
+            ],
+            "processing_time_ms": 29,
+            "url": "https://docs.example.com/uploads",
+            "title": "ExampleCloud API documentation",
+            "page_id": "pa07c9aa71ee44685ad5947e3b3eeff27",
+            "date": null,
+            "total_tokens": 66,
+            "total_slices": 3,
+            "recommended_slice_id": "i2b9283c3b41042a89420c9b4bfe93987_s002",
+            "slices": [
+              {
+                "slice_id": "i2b9283c3b41042a89420c9b4bfe93987_s001",
+                "heading": "Getting started",
+                "type": "text",
+                "token_count": 22,
+                "relevance_score": 0.0
+              },
+              {
+                "slice_id": "i2b9283c3b41042a89420c9b4bfe93987_s002",
+                "heading": "Upload limits",
+                "type": "text",
+                "token_count": 20,
+                "relevance_score": 0.5
+              },
+              {
+                "slice_id": "i2b9283c3b41042a89420c9b4bfe93987_s003",
+                "heading": "Support",
+                "type": "text",
+                "token_count": 24,
+                "relevance_score": 0.0
+              }
+            ]
+          },
+          "response_tokens": 251
+        },
+        {
+          "endpoint": "/open",
+          "request": {
+            "url": "https://docs.example.com/uploads",
+            "slice_id": "i2b9283c3b41042a89420c9b4bfe93987_s002"
+          },
+          "status": 200,
+          "response": {
+            "success": true,
+            "warnings": [
+              "DATE_UNKNOWN",
+              "DEMO_DATA",
+              "INSUFFICIENT_EVIDENCE"
+            ],
+            "processing_time_ms": 7,
+            "url": "https://docs.example.com/uploads",
+            "page_id": "pa07c9aa71ee44685ad5947e3b3eeff27",
+            "slice_id": "i2b9283c3b41042a89420c9b4bfe93987_s002",
+            "heading": "Upload limits",
+            "type": "text",
+            "content": "The upload limit is 100 files per minute. Exceeding this limit returns HTTP 429.",
+            "evidence_status": "insufficient",
+            "evidence": [],
+            "metrics": {
+              "original_tokens": 66,
+              "slice_tokens": 20,
+              "tokens_saved": 46,
+              "content_reduction_percent": 69.7
+            }
+          },
+          "response_tokens": 153
+        }
+      ],
+      "combined_response_tokens": 621
+    }
+  ]
+}

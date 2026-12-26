@@ -3,7 +3,9 @@
 from datetime import date as Date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, field_validator
+
+from app.services.signals import normalize
 
 QueryText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 SliceId = Annotated[str, Field(pattern=r"^i[a-zA-Z0-9]+_s[0-9]{3,}$", max_length=128)]
@@ -14,6 +16,16 @@ SliceType = Literal["text", "list", "code", "table", "chart"]
 
 class Request(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+    @field_validator("query", mode="before", check_fields=False)
+    @classmethod
+    def clean_query(cls, value):
+        if not isinstance(value, str):
+            return value
+        value = normalize(value)
+        if not value.strip(" \n\r\t\u200c\u200d").strip():
+            raise ValueError("Enter visible query text")
+        return value
 
 
 class FindRequest(Request):
@@ -47,6 +59,9 @@ class SearchResult(BaseModel):
     trust_score: int = Field(ge=0, le=100)
     relevance_score: Score
     reason: str
+    warnings: list[str] = Field(default_factory=list, exclude_if=lambda x: not x)
+    version_detected: str | None = Field(default=None, exclude_if=lambda x: x is None)
+    freshness_status: str | None = Field(default=None, exclude_if=lambda x: x is None)
 
 
 class FindResponse(Success):

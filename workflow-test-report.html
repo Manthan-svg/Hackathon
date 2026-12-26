@@ -1,0 +1,465 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SliceSearch | Workflow test report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152d44;font:16px/1.5 system-ui}main{max-width:1110px;margin:auto;padding:32px 4%}header{background:#112d43;color:white;padding:30px;border-radius:14px}small{font-weight:600;color:#337068;letter-spacing:.06em}header small{color:#85e1cd}h1{margin:6px 0;font-size:clamp(26px,4vw,40px)}p{margin:8px 0}h2{margin:26px 0 8px}a{color:#006f68}aside,section{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:16px 0}article,details{background:white;border:1px solid #d8e1e6;border-radius:10px}article{padding:17px}article b{font-size:21px;display:block}article p{font-size:14px;color:#506377}blockquote{margin:16px 0;background:#def4ec;border-left:4px solid #08856b;padding:16px 20px;font-size:18px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;background:white}td,th{padding:12px;border-bottom:1px solid #dbe4ed}th{background:#e2ebf1}td:nth-last-child(-n+3){font-variant-numeric:tabular-nums}div{min-width:0}.scroll{overflow:auto}summary{padding:14px;cursor:pointer;font-weight:600}details{margin:8px 0}details[open] summary{background:#e6f2f1}section{grid-template-columns:2fr 3fr;padding:0 15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;background:#f3f6f9;font-size:13px}span{color:#117365}footer{margin:28px 0;color:#42576b;font-size:14px} @media(max-width:720px){aside,section{grid-template-columns:1fr}} @media print{details{break-before:page}aside{break-inside:avoid}}
+</style><main><header><small>SLICESEARCH &nbsp; / &nbsp; OFFLINE DEMO &nbsp; / &nbsp; a626d2d</small>
+<h1>Find &rarr; Inspect &rarr; Open</h1><p>4 workflows passed &middot; 12 successful requests &middot; 3 supported answers and 1 correctly withheld answer</p></header>
+<h2>What Swagger returned</h2><p>For <b>ExampleCloud upload limits</b>, the developer search led to this exact sentence in the selected section.</p>
+<blockquote>&ldquo;The upload limit is 100 files per minute.&rdquo;</blockquote><aside><article><small>POST /find &middot; HTTP 200</small><b>3 ranked links</b><p>The documentation ranked first.</p>29 ms &middot; 222 JSON tokens</article><article><small>POST /inspect &middot; HTTP 200</small><b>3 sections</b><p>Upload limits was the recommended section.</p>93 ms &middot; 244 JSON tokens</article><article><small>POST /open &middot; HTTP 200</small><b>20 text tokens</b><p>The returned quote matches the section text.</p>13 ms &middot; 171 JSON tokens</article></aside><h2>Compare the four runs</h2><p>The first row came from Swagger UI. The other three used a local HTTP client against the same running server. All pages are fictional.</p><div class="scroll"><table><thead><tr><th>Run</th><th>Role</th><th>Evidence</th><th>Page &rarr; section</th><th>Text reduction</th><th>All JSON tokens</th></tr></thead><tbody><tr><td><a href="#run0">Upload limits</a></td><td>developer</td><td>found</td><td>66 &rarr; 20</td><td>69.7%</td><td>637</td></tr><tr><td><a href="#run1">Pricing</a></td><td>sales</td><td>found</td><td>65 &rarr; 19</td><td>70.77%</td><td>647</td></tr><tr><td><a href="#run2">Security</a></td><td>security</td><td>found</td><td>63 &rarr; 17</td><td>73.02%</td><td>609</td></tr><tr><td><a href="#run3">Unsupported claim</a></td><td>developer</td><td>insufficient</td><td>66 &rarr; 20</td><td>69.7%</td><td>621</td></tr></tbody></table></div><h2>What the token counts mean</h2>
+<p>The Swagger section used 46 fewer text tokens than the 66-token page. The three full responses together used an estimated <b>637 tokens</b> including links, IDs, metadata and evidence. On these short pages the complete workflow costs more tokens than reading the page text directly. None of these runs demonstrates 70% savings across the whole workflow.</p>
+<p>Counts use cl100k_base on compact JSON for each response, excluding requests and HTTP headers. Times are server-reported processing times. Demo pages have no publication dates.</p>
+<h2>Requests and responses</h2><p>Expand each step to compare the actual JSON. To repeat a run in <a href="http://127.0.0.1:8000/docs">Swagger UI</a>, use the first result URL, then replace the saved slice ID with the new recommended ID. IDs expire after 30 minutes.</p><h2 id="run0">01 &middot; Upload limits</h2><small>Swagger UI &nbsp; / &nbsp; PASS</small><p>ExampleCloud upload limits &rarr; <b>Upload limits</b></p><p>The upload limit is 100 files per minute.</p><details><summary>POST /find &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 29 ms &nbsp; &middot; &nbsp; 222 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 29,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 1,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.6667,
+      &quot;reason&quot;: &quot;Search relevance 67%; matched examplecloud, upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /inspect &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 93 ms &nbsp; &middot; &nbsp; 244 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;query&quot;: &quot;ExampleCloud upload limits&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 93,
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+  &quot;page_id&quot;: &quot;pa07c9aa71ee44685ad5947e3b3eeff27&quot;,
+  &quot;date&quot;: null,
+  &quot;total_tokens&quot;: 66,
+  &quot;total_slices&quot;: 3,
+  &quot;recommended_slice_id&quot;: &quot;i684af8d903ec4192926c8eff29c8a4a3_s002&quot;,
+  &quot;slices&quot;: [
+    {
+      &quot;slice_id&quot;: &quot;i684af8d903ec4192926c8eff29c8a4a3_s001&quot;,
+      &quot;heading&quot;: &quot;Getting started&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 22,
+      &quot;relevance_score&quot;: 0
+    },
+    {
+      &quot;slice_id&quot;: &quot;i684af8d903ec4192926c8eff29c8a4a3_s002&quot;,
+      &quot;heading&quot;: &quot;Upload limits&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 20,
+      &quot;relevance_score&quot;: 0.6667
+    },
+    {
+      &quot;slice_id&quot;: &quot;i684af8d903ec4192926c8eff29c8a4a3_s003&quot;,
+      &quot;heading&quot;: &quot;Support&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 24,
+      &quot;relevance_score&quot;: 0
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /open &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 13 ms &nbsp; &middot; &nbsp; 171 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;slice_id&quot;: &quot;i684af8d903ec4192926c8eff29c8a4a3_s002&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 13,
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;page_id&quot;: &quot;pa07c9aa71ee44685ad5947e3b3eeff27&quot;,
+  &quot;slice_id&quot;: &quot;i684af8d903ec4192926c8eff29c8a4a3_s002&quot;,
+  &quot;heading&quot;: &quot;Upload limits&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;content&quot;: &quot;The upload limit is 100 files per minute. Exceeding this limit returns HTTP 429.&quot;,
+  &quot;evidence_status&quot;: &quot;found&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;quote&quot;: &quot;The upload limit is 100 files per minute.&quot;,
+      &quot;source_url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;section&quot;: &quot;Upload limits&quot;
+    }
+  ],
+  &quot;metrics&quot;: {
+    &quot;original_tokens&quot;: 66,
+    &quot;slice_tokens&quot;: 20,
+    &quot;tokens_saved&quot;: 46,
+    &quot;content_reduction_percent&quot;: 69.7
+  }
+}</pre></div></section></details><h2 id="run1">02 &middot; Pricing</h2><small>Local HTTP client &nbsp; / &nbsp; PASS</small><p>ExampleCloud monthly pricing &rarr; <b>Monthly pricing</b></p><p>Monthly pricing starts at $10 per account.</p><details><summary>POST /find &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 2 ms &nbsp; &middot; &nbsp; 221 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud monthly pricing&quot;,
+  &quot;role&quot;: &quot;sales&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 2,
+  &quot;query&quot;: &quot;ExampleCloud monthly pricing&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, monthly, pricing; sales term: pricing&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 0.3333,
+      &quot;reason&quot;: &quot;Search relevance 33%; matched examplecloud; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.3333,
+      &quot;reason&quot;: &quot;Search relevance 33%; matched examplecloud&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /inspect &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 95 ms &nbsp; &middot; &nbsp; 255 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+  &quot;query&quot;: &quot;ExampleCloud monthly pricing&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 95,
+  &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+  &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+  &quot;page_id&quot;: &quot;p085f62e993e240ae8cee5a1a2c803220&quot;,
+  &quot;date&quot;: null,
+  &quot;total_tokens&quot;: 65,
+  &quot;total_slices&quot;: 3,
+  &quot;recommended_slice_id&quot;: &quot;i9da8d4f4c17a4dcfbeca00eb139e2d67_s002&quot;,
+  &quot;slices&quot;: [
+    {
+      &quot;slice_id&quot;: &quot;i9da8d4f4c17a4dcfbeca00eb139e2d67_s001&quot;,
+      &quot;heading&quot;: &quot;Getting started&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 22,
+      &quot;relevance_score&quot;: 0.0
+    },
+    {
+      &quot;slice_id&quot;: &quot;i9da8d4f4c17a4dcfbeca00eb139e2d67_s002&quot;,
+      &quot;heading&quot;: &quot;Monthly pricing&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 19,
+      &quot;relevance_score&quot;: 0.6667
+    },
+    {
+      &quot;slice_id&quot;: &quot;i9da8d4f4c17a4dcfbeca00eb139e2d67_s003&quot;,
+      &quot;heading&quot;: &quot;Support&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 24,
+      &quot;relevance_score&quot;: 0.0
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /open &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 7 ms &nbsp; &middot; &nbsp; 171 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+  &quot;slice_id&quot;: &quot;i9da8d4f4c17a4dcfbeca00eb139e2d67_s002&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 7,
+  &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+  &quot;page_id&quot;: &quot;p085f62e993e240ae8cee5a1a2c803220&quot;,
+  &quot;slice_id&quot;: &quot;i9da8d4f4c17a4dcfbeca00eb139e2d67_s002&quot;,
+  &quot;heading&quot;: &quot;Monthly pricing&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;content&quot;: &quot;Monthly pricing starts at $10 per account. The upload limit is 100 files per minute.&quot;,
+  &quot;evidence_status&quot;: &quot;found&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;quote&quot;: &quot;Monthly pricing starts at $10 per account.&quot;,
+      &quot;source_url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;section&quot;: &quot;Monthly pricing&quot;
+    }
+  ],
+  &quot;metrics&quot;: {
+    &quot;original_tokens&quot;: 65,
+    &quot;slice_tokens&quot;: 19,
+    &quot;tokens_saved&quot;: 46,
+    &quot;content_reduction_percent&quot;: 70.77
+  }
+}</pre></div></section></details><h2 id="run2">03 &middot; Security</h2><small>Local HTTP client &nbsp; / &nbsp; PASS</small><p>ExampleCloud security patch &rarr; <b>Security patch</b></p><p>The security patch updates the upload service.</p><details><summary>POST /find &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 1 ms &nbsp; &middot; &nbsp; 221 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;query&quot;: &quot;ExampleCloud security patch&quot;,
+  &quot;role&quot;: &quot;security&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;ExampleCloud security patch&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 1.0,
+      &quot;reason&quot;: &quot;Search relevance 100%; matched examplecloud, patch, security; security term: advisory&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 0.3333,
+      &quot;reason&quot;: &quot;Search relevance 33%; matched examplecloud; documentation host&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.3333,
+      &quot;reason&quot;: &quot;Search relevance 33%; matched examplecloud&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /inspect &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 36 ms &nbsp; &middot; &nbsp; 229 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+  &quot;query&quot;: &quot;ExampleCloud security patch&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 36,
+  &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+  &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+  &quot;page_id&quot;: &quot;p942953b964b64ca8835230ac5a060845&quot;,
+  &quot;date&quot;: null,
+  &quot;total_tokens&quot;: 63,
+  &quot;total_slices&quot;: 3,
+  &quot;recommended_slice_id&quot;: &quot;i66dd56bfa704416e966fc4452fd424fb_s002&quot;,
+  &quot;slices&quot;: [
+    {
+      &quot;slice_id&quot;: &quot;i66dd56bfa704416e966fc4452fd424fb_s001&quot;,
+      &quot;heading&quot;: &quot;Getting started&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 22,
+      &quot;relevance_score&quot;: 0.0
+    },
+    {
+      &quot;slice_id&quot;: &quot;i66dd56bfa704416e966fc4452fd424fb_s002&quot;,
+      &quot;heading&quot;: &quot;Security patch&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 17,
+      &quot;relevance_score&quot;: 0.6667
+    },
+    {
+      &quot;slice_id&quot;: &quot;i66dd56bfa704416e966fc4452fd424fb_s003&quot;,
+      &quot;heading&quot;: &quot;Support&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 24,
+      &quot;relevance_score&quot;: 0.0
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /open &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 7 ms &nbsp; &middot; &nbsp; 159 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+  &quot;slice_id&quot;: &quot;i66dd56bfa704416e966fc4452fd424fb_s002&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 7,
+  &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+  &quot;page_id&quot;: &quot;p942953b964b64ca8835230ac5a060845&quot;,
+  &quot;slice_id&quot;: &quot;i66dd56bfa704416e966fc4452fd424fb_s002&quot;,
+  &quot;heading&quot;: &quot;Security patch&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;content&quot;: &quot;The security patch updates the upload service. Version 2.1 includes the fix.&quot;,
+  &quot;evidence_status&quot;: &quot;found&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;quote&quot;: &quot;The security patch updates the upload service.&quot;,
+      &quot;source_url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;section&quot;: &quot;Security patch&quot;
+    }
+  ],
+  &quot;metrics&quot;: {
+    &quot;original_tokens&quot;: 63,
+    &quot;slice_tokens&quot;: 17,
+    &quot;tokens_saved&quot;: 46,
+    &quot;content_reduction_percent&quot;: 73.02
+  }
+}</pre></div></section></details><h2 id="run3">04 &middot; Unsupported claim</h2><small>Local HTTP client &nbsp; / &nbsp; PASS</small><p>unlimited free upload limits &rarr; <b>Upload limits</b></p><p>No quote returned. The selected section provides a limit but does not establish unlimited free uploads.</p><details><summary>POST /find &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 1 ms &nbsp; &middot; &nbsp; 217 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;query&quot;: &quot;unlimited free upload limits&quot;,
+  &quot;role&quot;: &quot;developer&quot;,
+  &quot;freshness&quot;: &quot;any&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DEMO_DATA&quot;,
+    &quot;DATE_UNKNOWN&quot;
+  ],
+  &quot;processing_time_ms&quot;: 1,
+  &quot;query&quot;: &quot;unlimited free upload limits&quot;,
+  &quot;total_results&quot;: 3,
+  &quot;results&quot;: [
+    {
+      &quot;rank&quot;: 1,
+      &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+      &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits and rate limits for files.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 65,
+      &quot;relevance_score&quot;: 0.5,
+      &quot;reason&quot;: &quot;Search relevance 50%; matched limits, upload; documentation host; developer term: api&quot;
+    },
+    {
+      &quot;rank&quot;: 2,
+      &quot;title&quot;: &quot;ExampleCloud pricing&quot;,
+      &quot;url&quot;: &quot;https://sales.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Upload limits by plan and monthly pricing.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.5,
+      &quot;reason&quot;: &quot;Search relevance 50%; matched limits, upload&quot;
+    },
+    {
+      &quot;rank&quot;: 3,
+      &quot;title&quot;: &quot;ExampleCloud security advisory&quot;,
+      &quot;url&quot;: &quot;https://news.example.com/uploads&quot;,
+      &quot;snippet&quot;: &quot;Security patch for the upload service.&quot;,
+      &quot;date&quot;: null,
+      &quot;trust_score&quot;: 50,
+      &quot;relevance_score&quot;: 0.25,
+      &quot;reason&quot;: &quot;Search relevance 25%; matched upload&quot;
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /inspect &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 29 ms &nbsp; &middot; &nbsp; 251 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;query&quot;: &quot;unlimited free upload limits&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;
+  ],
+  &quot;processing_time_ms&quot;: 29,
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;title&quot;: &quot;ExampleCloud API documentation&quot;,
+  &quot;page_id&quot;: &quot;pa07c9aa71ee44685ad5947e3b3eeff27&quot;,
+  &quot;date&quot;: null,
+  &quot;total_tokens&quot;: 66,
+  &quot;total_slices&quot;: 3,
+  &quot;recommended_slice_id&quot;: &quot;i2b9283c3b41042a89420c9b4bfe93987_s002&quot;,
+  &quot;slices&quot;: [
+    {
+      &quot;slice_id&quot;: &quot;i2b9283c3b41042a89420c9b4bfe93987_s001&quot;,
+      &quot;heading&quot;: &quot;Getting started&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 22,
+      &quot;relevance_score&quot;: 0.0
+    },
+    {
+      &quot;slice_id&quot;: &quot;i2b9283c3b41042a89420c9b4bfe93987_s002&quot;,
+      &quot;heading&quot;: &quot;Upload limits&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 20,
+      &quot;relevance_score&quot;: 0.5
+    },
+    {
+      &quot;slice_id&quot;: &quot;i2b9283c3b41042a89420c9b4bfe93987_s003&quot;,
+      &quot;heading&quot;: &quot;Support&quot;,
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;token_count&quot;: 24,
+      &quot;relevance_score&quot;: 0.0
+    }
+  ]
+}</pre></div></section></details><details><summary>POST /open &nbsp; <span>HTTP 200</span> &nbsp; &middot; &nbsp; 7 ms &nbsp; &middot; &nbsp; 153 JSON tokens</summary><section><div><b>Request body</b><pre>{
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;slice_id&quot;: &quot;i2b9283c3b41042a89420c9b4bfe93987_s002&quot;
+}</pre></div><div><b>Response body</b><pre>{
+  &quot;success&quot;: true,
+  &quot;warnings&quot;: [
+    &quot;DATE_UNKNOWN&quot;,
+    &quot;DEMO_DATA&quot;,
+    &quot;INSUFFICIENT_EVIDENCE&quot;
+  ],
+  &quot;processing_time_ms&quot;: 7,
+  &quot;url&quot;: &quot;https://docs.example.com/uploads&quot;,
+  &quot;page_id&quot;: &quot;pa07c9aa71ee44685ad5947e3b3eeff27&quot;,
+  &quot;slice_id&quot;: &quot;i2b9283c3b41042a89420c9b4bfe93987_s002&quot;,
+  &quot;heading&quot;: &quot;Upload limits&quot;,
+  &quot;type&quot;: &quot;text&quot;,
+  &quot;content&quot;: &quot;The upload limit is 100 files per minute. Exceeding this limit returns HTTP 429.&quot;,
+  &quot;evidence_status&quot;: &quot;insufficient&quot;,
+  &quot;evidence&quot;: [],
+  &quot;metrics&quot;: {
+    &quot;original_tokens&quot;: 66,
+    &quot;slice_tokens&quot;: 20,
+    &quot;tokens_saved&quot;: 46,
+    &quot;content_reduction_percent&quot;: 69.7
+  }
+}</pre></div></section></details><footer>Verified the URL, page and slice IDs, section token totals, quote text and source URL, and expected evidence outcome for each run. No live search provider was used.<br>Generated 2026-12-26 09:13:04 UTC &middot; http://127.0.0.1:8000</footer></main></html>
