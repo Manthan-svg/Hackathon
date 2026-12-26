@@ -44,11 +44,17 @@ def focus_table(text, wanted, query=""):
                    for w in matches[i])
     selected = {0}
     if "|" in rows[0]:
-        # Tables often place a caption above a separate row of year columns.
-        # Keep that row with the selected values so the columns remain interpretable.
+        # Keep leading units and year-column headers alongside selected values.
         for i in range(1, min(4, len(rows))):
             cells = [cell.strip() for cell in rows[i].split("|")]
-            if len(cells) >= 3 and all(re.fullmatch(r"(?:19|20)\d{2}", cell) for cell in cells[1:]):
+            label, values = cells[0], cells[1:]
+            units = re.search(r"\b(?:in )?(?:thousands|millions|billions)\b", label, re.I)
+            populated = [cell for cell in values if cell]
+            years = populated and all(re.fullmatch(r"(?:19|20)\d{2}", cell) for cell in populated)
+            single_year_label = not label or re.search(
+                r"\b(?:item|year|years|period|date|fiscal|description|metric|as of)\b", label, re.I
+            )
+            if (units and not populated) or (years and (len(populated) > 1 or single_year_label)):
                 selected.add(i)
             else:
                 break
@@ -56,12 +62,14 @@ def focus_table(text, wanted, query=""):
         for i in range(1, min(4, len(rows))):
             if re.search(r"\b(?:19|20)\d\d\b|in (?:millions|thousands)", rows[i], re.I):
                 selected.add(i)
+    # Preserve the data-row allowance when additional column headers are retained.
+    row_limit = 10 + len(selected) - 1 if "|" in rows[0] else 10
     ranked = sorted((i for i in range(1, len(rows)) if matches[i]), key=weight, reverse=True)
     if not ranked or count(text) < 90:
         return text if count(text) <= 300 else "\n".join(rows[:4])
     best = weight(ranked[0])
     for i in ranked:
-        if weight(i) < 0.20 * best or len(selected) >= 10:
+        if weight(i) < 0.20 * best or len(selected) >= row_limit:
             break
         selected.add(i)
     return "\n".join(rows[i] for i in sorted(selected))
