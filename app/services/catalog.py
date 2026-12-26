@@ -70,20 +70,185 @@ def references(q):
                     yield encyclopedia(f"{y} {region} census")
 
 
+# Supported dates are ISO YYYY-MM-DD or English month/day/year and
+# day/month-name/year. Month names may be abbreviated and followed by a dot.
+# Numeric slash dates, partial dates, relative dates other than today/now,
+# and reversed ranges are deliberately rejected for cutoffs.
+_MONTHS = {
+    name.lower(): number
+    for number, names in enumerate((
+        ("January", "Jan"), ("February", "Feb"), ("March", "Mar"),
+        ("April", "Apr"), ("May",), ("June", "Jun"), ("July", "Jul"),
+        ("August", "Aug"), ("September", "Sep", "Sept"),
+        ("October", "Oct"), ("November", "Nov"), ("December", "Dec"),
+    ), 1)
+    for name in names
+}
+_DATE_TOKEN = re.compile(
+    r"(?<![\w./-])(?:\d{4}-\d+-\d+|\d+/\d+/\d+|"
+    r"[A-Za-z]{3,9}\.?\s+\d{1,2}(?:\s*,\s*|\s+)\d{4}|"
+    r"\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4})(?![\w/-])"
+)
+_ISO = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+_MONTH_FIRST = re.compile(
+    r"([A-Za-z]+)\.?\s+(\d{1,2})(?:\s*,\s*|\s+)(\d{4})", re.I
+)
+_DAY_FIRST = re.compile(r"(\d{1,2})\s+([A-Za-z]+)\.?\s+(\d{4})", re.I)
+_MONTH_WORD = "(?:" + "|".join(sorted(_MONTHS, key=len, reverse=True)) + r")\b"
+_TEMPORAL_CUE = re.compile(
+    r"(?:\d{4}\b|\d+\s*[/\-]\s*\d*|\d+\.\d+\.\d{4}\b|"
+    r"[A-Za-z]{3,9}\.?\s+(?:\d{4}\b|\d{1,2}(?:\s*,\s*|\s+)\d{4}\b)|"
+    r"\d{1,2}\s+[A-Za-z]{3,9}\.?\s+\d{4}\b|(?:" + _MONTH_WORD + r")|"
+    r"today\b|now\b|tomorrow\b|yesterday\b|"
+    r"(?:the\s+)?(?:year|month|date|time|end|start|beginning)\b|"
+    r"(?:an?|some|the)\s+(?:(?:unknown|unspecified|invalid|missing)\s+)?"
+    r"(?:date|time|year|month)\b|(?:next|last|early|late|mid|unknown|unspecified)\b)",
+    re.I,
+)
+
+
+def _parse_date(value):
+    """Parse one whole supported date, rejecting malformed calendar values."""
+    iso = _ISO.fullmatch(value)
+    month_first = _MONTH_FIRST.fullmatch(value)
+    day_first = _DAY_FIRST.fullmatch(value)
+    if iso:
+        year, month, day = map(int, iso.groups())
+    elif month_first:
+        name, day, year = month_first.groups()
+        month = _MONTHS.get(name.lower())
+    elif day_first:
+        day, name, year = day_first.groups()
+        month = _MONTHS.get(name.lower())
+    else:
+        raise ValueError("Unsupported date format.")
+    if month is None:
+        raise ValueError("Invalid month.")
+    try:
+        return date(int(year), int(month), int(day))
+    except ValueError as exc:
+        raise ValueError("Invalid calendar date.") from exc
+
+
+
+def _date_shaped(token):
+    """Exclude ordinary words followed by numbers from date extraction."""
+    value = token[0]
+    if re.match(r"\d{4}-|\d+/", value):
+        return True
+    month_first = _MONTH_FIRST.fullmatch(value)
+    day_first = _DAY_FIRST.fullmatch(value)
+    name = month_first[1] if month_first else day_first[2] if day_first else ""
+    return name.lower() in _MONTHS or "," in value
+
+
 def published(q):
-    stamp = re.search(r"\b\d{4}-\d{2}-\d{2}\b", q) or re.search(
-        r"\b[A-Za-z]{3,9} \d{1,2},? \d{4}\b|(?<!\.)\b\d{1,2} [A-Za-z]{3,9} \d{4}\b", q)
-    if stamp:
-        for fmt in ("%B %d %Y", "%Y-%m-%d", "%d %B %Y", "%d %b %Y"):
-            try:
-                return datetime.strptime(stamp[0].replace(",", ""), fmt).date()
-            except ValueError:
-                pass
-    return None
+    """Extract a source date. Unrecognized or invalid dates return None."""
+    tokens = [t for t in _DATE_TOKEN.finditer(q) if _date_shaped(t)]
+    if not tokens:
+        return None
+    token = next((t for t in tokens if _ISO.fullmatch(t[0])), tokens[0])
+    try:
+        return _parse_date(token[0])
+    except ValueError:
+        return None
+
+
+def _date_position(q, pos):
+    # Permit whitespace and a surrounding parenthesis or bracket.
+    match = re.match(r"\s*(?:[(\[]\s*)?", q[pos:])
+    return pos + match.end()
+
+
+def _read_cutoff_date(q, pos, allow_today=False):
+    pos = _date_position(q, pos)
+    if allow_today:
+        relative = re.match(r"(?:today|now)\b", q[pos:], re.I)
+        if relative:
+            return date.today(), pos + relative.end()
+    token = _DATE_TOKEN.match(q, pos)
+    if not token:
+        raise ValueError("An explicit cutoff must contain a complete supported date.")
+    value = _parse_date(token[0])
+    end = token.end()
+    closing = re.match(r"\s*[)\]]", q[end:])
+    return value, end + (closing.end() if closing else 0)
+
+
+
+def _reject_unmarked_date_list(q, end):
+    # A further bare date connected to an upper bound is ambiguous.
+    join = re.match(r"\s*,?\s*(?:and|or|to)\s+", q[end:], re.I)
+    if not join:
+        return
+    pos = _date_position(q, end + join.end())
+    explicit = re.match(r"(?:as\s+of|prior\s+to|before|through|until|by|since|after)\b", q[pos:], re.I)
+    if not explicit and _TEMPORAL_CUE.match(q, pos):
+        raise ValueError("Multiple dates require explicit bounds.")
 
 
 def cutoff(q):
-    return published(q) or date.today()
+    """Return the explicit upper date, or today when no date is specified.
+
+    Explicit ranges require two valid dates in chronological order. Multiple
+    upper bounds must agree. An unmarked complete date remains a cutoff for
+    compatibility with existing callers.
+    """
+    lower_bounds, upper_bounds, consumed = [], [], []
+    range_markers = re.compile(r"\b(between|from)\b", re.I)
+    for marker in range_markers.finditer(q):
+        start = _date_position(q, marker.end())
+        connector = r"and" if marker[1].lower() == "between" else r"(?:to|through|until|before)"
+        # A date-like endpoint or an immediately adjacent connector indicates
+        # a temporal range. Ordinary phrases such as "from London to Paris" do not.
+        join = re.search(r"\b" + connector + r"\b", q[start:], re.I)
+        upper_start = _date_position(q, start + join.end()) if join else None
+        temporal = bool(_TEMPORAL_CUE.match(q, start)) or (
+            upper_start is not None and _TEMPORAL_CUE.match(q, upper_start)
+        )
+        if not temporal:
+            continue
+        lower, end = _read_cutoff_date(q, start)
+        separator = re.match(r"\s*,?\s*" + connector + r"\b\s*", q[end:], re.I)
+        if not separator:
+            raise ValueError("An explicit range must have two endpoints.")
+        upper, end = _read_cutoff_date(q, end + separator.end(), allow_today=True)
+        _reject_unmarked_date_list(q, end)
+        if lower > upper:
+            raise ValueError("Range start is after its end.")
+        lower_bounds.append(lower)
+        upper_bounds.append(upper)
+        consumed.append((marker.start(), end))
+
+    markers = re.compile(r"\b(as\s+of|prior\s+to|before|through|until|by|since|after)\b", re.I)
+    for marker in markers.finditer(q):
+        if any(start <= marker.start() < end for start, end in consumed):
+            continue
+        kind = " ".join(marker[1].lower().split())
+        pos = _date_position(q, marker.end())
+        # "by" also introduces authors, and "since/after" can be non-temporal.
+        if kind in {"by", "since", "after"} and not _TEMPORAL_CUE.match(q, pos):
+            continue
+        value, end = _read_cutoff_date(q, pos, allow_today=kind not in {"since", "after"})
+        if kind not in {"since", "after"}:
+            _reject_unmarked_date_list(q, end)
+        (lower_bounds if kind in {"since", "after"} else upper_bounds).append(value)
+
+    # Validate all date-shaped tokens, including dates preceding an explicit
+    # bound, so an invalid endpoint cannot be hidden by a valid later date.
+    dates = [_parse_date(token[0]) for token in _DATE_TOKEN.finditer(q) if _date_shaped(token)]
+    if upper_bounds:
+        if len(set(upper_bounds)) != 1:
+            raise ValueError("Conflicting cutoff dates.")
+        upper = upper_bounds[0]
+        if any(lower > upper for lower in lower_bounds):
+            raise ValueError("Range start is after its end.")
+        return upper
+    if lower_bounds:
+        raise ValueError("A lower date bound requires an upper cutoff.")
+    if len(set(dates)) > 1:
+        raise ValueError("Multiple dates require an explicit cutoff.")
+    return dates[0] if dates else date.today()
 
 
 def releases(url, html, query):

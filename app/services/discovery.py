@@ -175,7 +175,7 @@ def rank(items, query, role, days):
                  - 8*bool(penalty) - i*0.05)
         if site(str(url)):
             score += 4 * len(intent & body)
-            if re.search(r"\\b(?:measured|benchmark|experiment|tested)\\b", title+" "+snippet, re.I):
+            if re.search(r"\b(?:measured|benchmark|experiment|tested)\b", title+" "+snippet, re.I):
                 score += 2
             if "suspension" in labels and "effective" in body:
                 score += 3
@@ -368,16 +368,22 @@ async def order_versions(versions, query):
             stamp = catalog.published(line.get_text(" ", strip=True)) if line else None
             if stamp:
                 return dict(item, date=stamp.isoformat())
-        except PageError:
+        except (PageError, TimeoutError):
             pass
         return item
 
     if any(not item.get("date") for item in versions):
+        resolved = list(versions)
+
+        async def resolve(index, item):
+            resolved[index] = await dated(item)
+
         try:
             async with asyncio.timeout(6):
-                versions = await asyncio.gather(*(dated(item) for item in versions[:4]))
+                await asyncio.gather(*(resolve(i, item) for i, item in enumerate(versions)))
         except TimeoutError:
             pass
+        versions = resolved
     end = catalog.cutoff(query).isoformat()
     known = sorted([v for v in versions if v.get("date") and v["date"] <= end],
                    key=lambda v: v["date"], reverse=True)
