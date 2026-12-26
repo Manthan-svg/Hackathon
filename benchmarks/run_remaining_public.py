@@ -1,6 +1,7 @@
 """Local replay of unresolved, public general-research prompts. No grading submission."""
 import asyncio
 import json
+import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 import httpx
@@ -20,12 +21,25 @@ async def main():
     heading = next(h for h in comparison.select("h2") if "Still unsolved" in h.get_text())
     section = heading.find_next_sibling("section")
     unresolved = {b.get_text(strip=True) for b in section.select("td b")}
+    selected = ALLOWED & unresolved
+    output_name = "remaining-public-results.json"
+    if "--successful-only" in sys.argv:
+        previous = json.loads((ROOT / output_name).read_text())
+        selected &= {
+            c["id"] for c in previous["cases"]
+            if c["attempts"] and all(
+                a.get("find", {}).get("results") and a.get("pages")
+                and all(p.get("open", {}).get("content") for p in a["pages"])
+                for a in c["attempts"]
+            )
+        }
+        output_name = "successful-public-results.json"
     tasks = []
     for item in evidence.select("details"):
         code = item.select_one("summary b")
-        if code and code.get_text(strip=True) in ALLOWED & unresolved:
+        if code and code.get_text(strip=True) in selected:
             tasks.append((code.get_text(strip=True), item.find_all("p", recursive=False)[1].get_text(" ", strip=True)))
-    output = {"mode": "local live retrieval; no official grading", "excluded_ids": sorted(unresolved - ALLOWED), "cases": []}
+    output = {"mode": "local live retrieval; no official grading", "excluded_ids": sorted(unresolved - selected), "cases": []}
     lock = asyncio.Semaphore(3)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://local") as client:
         async def call(endpoint, **data):
@@ -55,7 +69,7 @@ async def main():
                 return row
         for future in asyncio.as_completed([run(k, q) for k, q in tasks]):
             output["cases"].append(await future)
-            (ROOT / "remaining-public-results.json").write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
+            (ROOT / output_name).write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
     print("Completed", len(output["cases"]), "excluded", len(output["excluded_ids"]))
 
 if __name__ == "__main__":

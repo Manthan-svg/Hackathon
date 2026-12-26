@@ -1,0 +1,60 @@
+[
+  {
+    "id": "A5-07",
+    "query": "How many papers were accepted to the main conference at the most recent ACL, and how many were accepted to the main conference at the edition before? Cite both proceedings front matter.",
+    "search_query": "ACL 2026 2025 main conference accepted papers",
+    "find": {
+      "error": {
+        "code": "blocked",
+        "message": "Source unavailable or access restricted."
+      }
+    },
+    "pages": []
+  },
+  {
+    "id": "A2-05",
+    "query": "A filing cites Rafiyev v. Mukasey, 536 F.3d 853 (8th Cir. 2008) for this claim: \"The Fifth Amendment gives a person in removal proceedings a constitutional right to effective assistance of counsel.\" Answer supported or contradicted, and give the exact sentence from the opinion that decides it.",
+    "search_query": "Rafiyev v Mukasey 536 F.3d 853 opinion",
+    "find": {
+      "results": [
+        {
+          "title": "Rafiyev v. Mukasey 536 F.3d 853",
+          "url": "https://ecf.ca8.uscourts.gov/opndir/08/08/071317P.pdf",
+          "date": null,
+          "trust": 0.93,
+          "why": "Rafiyev v. Mukasey 536 F.3d 853"
+        },
+        {
+          "title": "536 F.3d 853 federal opinion",
+          "url": "https://openjurist.org/536/f3d/853",
+          "date": null,
+          "trust": 0.93,
+          "why": "536 F.3d 853 federal opinion"
+        }
+      ]
+    },
+    "pages": [
+      {
+        "url": "https://ecf.ca8.uscourts.gov/opndir/08/08/071317P.pdf",
+        "inspect": {
+          "error": {
+            "code": "blocked",
+            "message": "Source unavailable or access restricted."
+          }
+        }
+      },
+      {
+        "url": "https://openjurist.org/536/f3d/853",
+        "inspect": {
+          "outline": [],
+          "warnings": [
+            {
+              "code": "login_required",
+              "detail": "Access restricted."
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
