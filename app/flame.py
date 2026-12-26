@@ -27,6 +27,56 @@ from app.services.tokens import count
 app = FastAPI(title="SliceSearch • Flame", redirect_slashes=False)
 cache = OrderedDict()
 public_pages = OrderedDict()
+CALL_TIMEOUT = 19
+INSPECT_BYTES = 64 * 1024
+OPEN_CONTENT_BYTES = 250 * 1024
+MAX_OUTLINE = 200
+
+
+def json_size(value):
+    return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def content_parts(content, kind=None):
+    """Split oversized slices, repeating compact table headers on each part."""
+    header = ""
+    if kind == "table" and "\n" in content:
+        lines = content.splitlines()
+        headers = lines[:1]
+        for line in lines[1:4]:
+            cells = [cell.strip() for cell in line.split("|")]
+            values = [cell for cell in cells[1:] if cell]
+            units = re.search(r"\b(?:thousands|millions|billions)\b", cells[0], re.I)
+            years = values and all(re.fullmatch(r"(?:19|20)\d{2}", v) for v in values)
+            label = not cells[0] or re.search(r"\b(?:item|year|period|date|fiscal|description|metric|as of)\b",
+                                              cells[0], re.I)
+            if (units and not values) or (years and (len(values) > 1 or label)):
+                headers.append(line)
+            else:
+                break
+        candidate = "\n".join(headers) + "\n"
+        if json_size(candidate) < OPEN_CONTENT_BYTES // 2:
+            header = candidate
+    prefix = ""
+    while json_size(prefix + content) > OPEN_CONTENT_BYTES:
+        lo, hi = 1, len(content)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if json_size(prefix + content[:mid]) <= OPEN_CONTENT_BYTES:
+                lo = mid
+            else:
+                hi = mid - 1
+        end = lo
+        boundary = content.rfind("\n", 0 if header else end * 3 // 4, end)
+        if boundary < 0:
+            boundary = content.rfind(" ", end * 3 // 4, end)
+        if boundary >= 0:
+            end = boundary + 1
+        yield prefix + content[:end]
+        content = content[end:]
+        prefix = header
+    yield prefix + content
+
 
 
 async def document(req):
@@ -115,6 +165,14 @@ async def unavailable(request, exc):
 
 @app.post("/find")
 async def find(req: Find):
+    try:
+        async with asyncio.timeout(CALL_TIMEOUT):
+            return await find_results(req)
+    except TimeoutError:
+        return error("internal")
+
+
+async def find_results(req: Find):
     try:
         if req.source:
             url = str(req.source.search_url)
@@ -234,6 +292,14 @@ def scope(req):
 @app.post("/inspect")
 async def inspect(req: Inspect):
     try:
+        async with asyncio.timeout(CALL_TIMEOUT):
+            return await inspect_page(req)
+    except TimeoutError:
+        return error("internal")
+
+
+async def inspect_page(req: Inspect):
+    try:
         html = await document(req)
         if str(req.url) == discovery.NOBEL:
             result = await run_in_threadpool(selection.prizes, html, req.query)
@@ -250,16 +316,29 @@ async def inspect(req: Inspect):
     except (RecursionError, ValueError, KeyError, TypeError, httpx.InvalidURL):
         return error("unsupported")
     outline = []
+    warnings = list(warnings)
+    partial = dict(code="partial", detail="Additional slices were omitted.")
     for _, heading, kind, content in rows:
-        key = secrets.token_hex(6)
-        label = heading[:90]
-        if kind == "table":
-            label = (label + " · " + content.splitlines()[0])[:120]
-        if any(x["title"] == label for x in outline) or label == "Overview":
-            label += " · " + " ".join(content.split())[:65]
-        outline.append(dict(slice_id=key, title=label, kind=kind, tokens=count(content)))
-        cache[key] = (monotonic()+1800, scope(req), dict(
-            slice_id=key, kind=kind, content=content, date=stamp, warnings=warnings))
+        for part in content_parts(content, kind):
+            key = secrets.token_hex(6)
+            label = heading[:90]
+            if kind == "table" and part.splitlines():
+                label = (label + " · " + part.splitlines()[0])[:120]
+            if any(x["title"] == label for x in outline) or label == "Overview":
+                label += " · " + " ".join(part.split())[:65]
+            entry = dict(slice_id=key, title=label, kind=kind, tokens=count(part))
+            # Reserve space for the partial warning before accepting a slice.
+            if len(outline) >= MAX_OUTLINE or json_size(
+                {"outline": outline + [entry], "warnings": warnings + [partial]}
+            ) > INSPECT_BYTES:
+                warnings.append(partial)
+                break
+            outline.append(entry)
+            cache[key] = (monotonic()+1800, scope(req), dict(
+                slice_id=key, kind=kind, content=part, date=stamp, warnings=warnings))
+        else:
+            continue
+        break
     while len(cache) > 4096 or (cache and next(iter(cache.values()))[0] <= monotonic()):
         cache.popitem(last=False)
     return {"outline": outline, "warnings": warnings}

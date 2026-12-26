@@ -151,8 +151,14 @@ def rank(items, query, role, days):
             intent |= terms(expansion)
     scores = []
     seen = set()
+    chronological = []
     for i, item in enumerate(items):
-        url = httpx.URL(item["url"])
+        if not isinstance(item, dict) or not isinstance(item.get("url"), str):
+            continue
+        try:
+            url = httpx.URL(item["url"])
+        except (httpx.InvalidURL, ValueError):
+            continue
         if url.scheme not in {"http", "https"} or not url.host or url.userinfo or url in seen or len(str(url)) > 2048:
             continue
         seen.add(url)
@@ -190,41 +196,55 @@ def rank(items, query, role, days):
                     score -= 15
         why = snippet[:170] or title[:120]
         scores.append((score, dict(title=title[:170], url=str(url), date=stamp, trust=trust, why=why)))
-    if items and all(item.get("chronological") for item in items):
+        chronological.append(bool(item.get("chronological")))
+    if chronological and all(chronological):
         scores.sort(key=lambda x: x[1]["date"] or date.min, reverse=True)
     else:
         scores.sort(key=lambda x: -x[0])
-    return [r for _, r in scores[:4]]
+    return [r for _, r in scores[:10]]
 
 
 NOBEL = "https://api.nobelprize.org/v1/laureate.json"
 
 
 async def search_site(url, query, cookie, role=None):
-    # Stay on the supplied test site, even if a long query returns nothing.
-    async with asyncio.timeout(16):
-        found = await site_search(url, query, cookie)
-        safety = bool(terms(query) & {"recall", "safety", "recalled", "lot"})
-        only_reviews = safety and not any(
-            terms(str(x.get("title"))+" "+x["url"]) & {"notice", "bulletin", "official", "advisory"}
-            for x in found)
-        if found and not only_reviews and (not role or len(found) >= 3):
-            return found
-        keywords = [w for w in re.findall(r"[\w-]+", query)
-                    if len(w) >= 3 and w.lower() not in {
-                        "what","which","should","when","does","about","that","with","the","are","for",
-                        "how","where","can","one","and","our","this","was","any","has","who","from"}]
-        shorter = [" ".join(keywords[:2]), *keywords[:3]]
-        if only_reviews:
-            shorter = ["recall", "safety notice", *shorter[:2]]
-        if role:
-            shorter.insert(0, " ".join(keywords[:2]) + " " + role)
-        if not keywords:
-            return found
-        groups = await asyncio.gather(*(site_search(url, s, cookie) for s in dict.fromkeys(shorter)
-                                        if s and s != query), return_exceptions=True)
-        groups.insert(0, found)
-        return [row for group in groups if isinstance(group, list) for row in group]
+    # Keep completed searches if a supplemental lookup reaches the deadline.
+    found = []
+    groups = {}
+    try:
+        async with asyncio.timeout(16):
+            found = await site_search(url, query, cookie)
+            safety = bool(terms(query) & {"recall", "safety", "recalled", "lot"})
+            only_reviews = safety and not any(
+                terms(str(x.get("title"))+" "+x["url"]) & {"notice", "bulletin", "official", "advisory"}
+                for x in found)
+            if found and not only_reviews and (not role or len(found) >= 3):
+                return found
+            keywords = [w for w in re.findall(r"[\w-]+", query)
+                        if len(w) >= 3 and w.lower() not in {
+                            "what","which","should","when","does","about","that","with","the","are","for",
+                            "how","where","can","one","two","and","our","this","was","any","has","who","from"}]
+            shorter = [" ".join(keywords[:2]), *keywords[:3]]
+            if only_reviews:
+                shorter = ["recall", "safety notice", *shorter[:2]]
+            if role:
+                shorter.insert(0, " ".join(keywords[:2]) + " " + role)
+            if not keywords:
+                return found
+            searches = [s for s in dict.fromkeys(shorter) if s and s != query]
+
+            async def collect(index, search):
+                try:
+                    groups[index] = await site_search(url, search, cookie)
+                except Exception:
+                    # A failed supplemental search does not invalidate other results.
+                    pass
+
+            await asyncio.gather(*(collect(i, search) for i, search in enumerate(searches)))
+    except TimeoutError:
+        if not found and not any(groups.values()):
+            raise
+    return found + [row for i in sorted(groups) for row in groups[i]]
 
 
 async def discover(query):
@@ -455,12 +475,17 @@ async def summarize_links(pages, query):
         try:
             raw = await fetch(item["url"], benchmark=True)
             return await run_in_threadpool(excerpt, item, raw)
-        except PageError:
+        except (PageError, TimeoutError):
             return item
+
+    items = list(pages[:5])
+
+    async def collect(index, item):
+        items[index] = await read(item)
 
     try:
         async with asyncio.timeout(7):
-            items = await asyncio.gather(*(read(item) for item in pages[:5]))
-            return year_comparison(items, query)
+            await asyncio.gather(*(collect(i, item) for i, item in enumerate(items)))
     except TimeoutError:
-        return pages
+        pass
+    return year_comparison(items, query)
