@@ -43,9 +43,19 @@ def focus_table(text, wanted, query=""):
         return sum((2 if w in words(" ".join(rows[i].split("|")[:2])) else 1) / freq[w]
                    for w in matches[i])
     selected = {0}
-    for i in range(1, min(4, len(rows))) if "|" not in rows[0] else ():
-        if re.search(r"\b(?:19|20)\d\d\b|in (?:millions|thousands)", rows[i], re.I):
-            selected.add(i)
+    if "|" in rows[0]:
+        # Tables often place a caption above a separate row of year columns.
+        # Keep that row with the selected values so the columns remain interpretable.
+        for i in range(1, min(4, len(rows))):
+            cells = [cell.strip() for cell in rows[i].split("|")]
+            if len(cells) >= 3 and all(re.fullmatch(r"(?:19|20)\d{2}", cell) for cell in cells[1:]):
+                selected.add(i)
+            else:
+                break
+    else:
+        for i in range(1, min(4, len(rows))):
+            if re.search(r"\b(?:19|20)\d\d\b|in (?:millions|thousands)", rows[i], re.I):
+                selected.add(i)
     ranked = sorted((i for i in range(1, len(rows)) if matches[i]), key=weight, reverse=True)
     if not ranked or count(text) < 90:
         return text if count(text) <= 300 else "\n".join(rows[:4])
