@@ -129,7 +129,7 @@ async def find(req: Find):
         return error("unsupported")
 
 
-def extract_pdf(data, query):
+def extract_pdf(data, query, url=""):
     try:
         result = subprocess.run([sys.executable, "-m", "app.services.pdf_text"],
                                 input=data, capture_output=True, timeout=8, check=True)
@@ -141,6 +141,8 @@ def extract_pdf(data, query):
                                             for i,p in enumerate(pages,1)])
         if matches:
             return None, [], matches
+    acl_match = re.search(r"/(\d{4})\.acl-long\.0\.pdf$", url)
+    acl_year = acl_match.group(1) if acl_match else None
     wanted = terms(query)
     rows = []
     warnings = []
@@ -152,6 +154,8 @@ def extract_pdf(data, query):
         if not lines:
             continue
         label = f"p. {i} · " + " ".join(lines[:3])[:85]
+        if acl_year:
+            label = f"ACL {acl_year} · " + label
         financial = re.search(r"balance sheets?|statements? of financial (?:position|condition)",
                               " ".join(lines[:8]), re.I)
         balance = all(key in page.lower() for key in ("total current assets", "total assets", "liabilities"))
@@ -167,7 +171,10 @@ def extract_pdf(data, query):
         if re.search(r"conference|proceedings|accepted papers", query, re.I):
             for j, line in enumerate(lines):
                 if re.search(r"papers accepted to (?:the )?main conference", line, re.I):
-                    rows.append([100, label, "section", " ".join(lines[j:j+3])])
+                    excerpt = " ".join(lines[j:j+3])
+                    if acl_year:
+                        excerpt = f"ACL {acl_year} proceedings (p. {i}): {excerpt}"
+                    rows.append([100, label, "section", excerpt])
         for j in range(0, len(lines), 14):
             content = "\n".join(lines[j:j+16])
             rows.append([len(terms(content) & wanted), label, "section", content])
@@ -179,7 +186,7 @@ def extract_pdf(data, query):
 
 def extract(html, query, url=""):
     if isinstance(html, bytes):
-        return extract_pdf(html, query)
+        return extract_pdf(html, query, url)
     title, stamp, blocks, flags = parser.parse(html, tables=True)
     if re.search(r"release|announcement", query, re.I) and re.search(r"released|SQLite Release|Go Blog|release notes", title, re.I):
         blocks.insert(0, (title, "text", title + "\n" + " ".join(x[2] for x in blocks[:3])[:500]))
@@ -212,6 +219,7 @@ def extract(html, query, url=""):
         lead = " ".join(t for h, _, t in blocks if "release" in h.lower())[:500]
         if not lead or not catalog.published(lead):
             lead = " ".join(t for _, _, t in blocks[:6])
+        lead = re.sub(r"^.*?Small\.\s*Fast\.\s*Reliable\..*?\bSearch\s*", "", lead, flags=re.I | re.S)
         release_day = catalog.published(title) or catalog.published(lead)
         if release_day:
             stamp = release_day.isoformat()
@@ -255,6 +263,10 @@ async def inspect(req: Inspect):
         label = heading[:90]
         if kind == "table":
             label = (label + " · " + content.splitlines()[0])[:120]
+        elif heading.endswith(" - Wikipedia") and content:
+            first_line = " ".join(content.splitlines()[0].split())[:65]
+            if first_line:
+                label = (label + " · " + first_line)[:140]
         if any(x["title"] == label for x in outline) or label == "Overview":
             label += " · " + " ".join(content.split())[:65]
         outline.append(dict(slice_id=key, title=label, kind=kind, tokens=count(content)))

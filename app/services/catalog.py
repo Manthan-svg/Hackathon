@@ -83,12 +83,22 @@ def published(q):
 
 
 def cutoff(q):
-    return published(q) or date.today()
+    exact = published(q)
+    if exact:
+        return exact
+    years = re.findall(r"\b(20\d{2})\b", q)
+    if years and re.search(r"release|lts|series|version|newest|latest|stable|as of|ship", q, re.I):
+        return date(int(max(years)), 12, 31)
+    return date.today()
 
 
 def releases(url, html, query):
     soup = BeautifulSoup(html, "html.parser")
     end = cutoff(query)
+    major_filter = None
+    m = re.search(r"\b(?:ruby|sqlite|django|go|golang)\s+(\d+)\.x\b", query, re.I)
+    if m:
+        major_filter = m.group(1) + "."
     results = {}
     for row in soup.select("tr,h2,h3"):
         text = row.get_text(" ", strip=True)
@@ -97,6 +107,8 @@ def releases(url, html, query):
         if not v or (v[2] and v[2] != "0"):
             continue
         series = v[1]
+        if major_filter and not series.startswith(major_filter):
+            continue
         if "djangoproject" in url:
             if row.name != "tr" or ("lts" in query.lower() and "LTS" not in text):
                 continue
@@ -132,6 +144,11 @@ def subjects(query):
     chunks = re.findall(label + r"(?:(?:\s+(?:of|the|de|d['’])\s*|\s+)" + label + r")*", query)
     skip = {"What","Where","Who","Which","When","Give","How","Start","Follow","Identify","Use",
             "Find","The","In","As","From","Read","According","Do","Under","Answer","Call","And"}
-    chunks = [re.sub(r"^(?:Who|When|What|Where|Which|The|Give|Identify|In|From|How) (?:the )?", "", c) for c in chunks]
-    return list(dict.fromkeys(c.removesuffix("'s").removesuffix("’s") for c in chunks
-                              if c not in skip and len(c) > 2))[:4]
+    cleaned = []
+    for c in chunks:
+        c = re.sub(r"^(?:Who|When|What|Where|Which|The|Give|Identify|In|From|How) (?:the )?", "", c)
+        c = re.sub(r"\s+(?:NASA|Paris|USA|U\.S\.|UK|France|Canada|America|History)$", "", c)
+        c = c.removesuffix("'s").removesuffix("’s").strip()
+        if c not in skip and len(c) > 2:
+            cleaned.append(c)
+    return list(dict.fromkeys(cleaned))[:4]

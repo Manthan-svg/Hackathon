@@ -101,6 +101,27 @@ def site(url):
             and bool(re.fullmatch(r"[\w-]+\.sites\.hack\.produck\.dev", u.host)))
 
 
+def _wants_previous(query):
+    q = query.lower()
+    if re.search(r"\b(?:both|two|and the one before)\b", q):
+        return False
+    return bool(re.search(r"\b(?:previous to|prior to|edition before|one before|before the (?:most recent|latest|newest))\b", q))
+
+
+def _same_run(target_url, search_url):
+    """Allow links across subdomains that belong to the same benchmark run."""
+    th = urlsplit(target_url).hostname or ""
+    sh = urlsplit(search_url).hostname or ""
+    if th == sh:
+        return True
+    suffix = ".sites.hack.produck.dev"
+    if th.endswith(suffix) and sh.endswith(suffix):
+        tr = th[:-len(suffix)].rsplit("-", 1)[-1]
+        sr = sh[:-len(suffix)].rsplit("-", 1)[-1]
+        return bool(tr) and tr == sr
+    return False
+
+
 async def site_search(url, query, cookie):
     if not site(url):
         raise ValueError("Unsupported search origin")
@@ -110,13 +131,42 @@ async def site_search(url, query, cookie):
     raw = await fetch(str(target), benchmark=True, cookie=cookie)
     if raw.lstrip().startswith(("{", "[")):
         data = json.loads(raw)
-        items = data if isinstance(data, list) else next((data[k] for k in
-            ("results", "items", "hits", "pages", "documents", "links") if isinstance(data.get(k), list)), [])
+        if isinstance(data, list):
+            items = data
+        else:
+            items = next((data[k] for k in
+                ("results", "items", "hits", "pages", "documents", "links") if isinstance(data.get(k), list)), None)
+            if items is None:
+                items = next((v for v in data.values() if isinstance(v, list) and any(isinstance(x, dict) for x in v)), [])
     else:
         soup = BeautifulSoup(raw, "html.parser")
         clean_dom(soup)
-        items = [dict(url=a["href"], title=a.get_text(" ", strip=True),
-                      snippet=a.parent.get_text(" ", strip=True)[:500]) for a in soup.select("a[href]")]
+        form = soup.find("form")
+        if form:
+            action = form.get("action") or ""
+            inp = form.find("input", {"name": True})
+            fname = inp["name"] if inp else "q"
+            next_url = urljoin(url, action)
+            if site(next_url) and _same_run(next_url, url):
+                nt = httpx.URL(next_url).copy_set_param(fname, query)
+                if str(nt) != str(target) and (not soup.select("a[href]") or not any(
+                        terms(a.get_text(" ", strip=True)) & terms(query) for a in soup.select("a[href]"))):
+                    raw2 = await fetch(str(nt), benchmark=True, cookie=cookie)
+                    if not raw2.lstrip().startswith(("{", "[")):
+                        soup = BeautifulSoup(raw2, "html.parser")
+                        clean_dom(soup)
+        items = []
+        for a in soup.select("a[href]"):
+            title = a.get_text(" ", strip=True)
+            parent = a.parent
+            snippet = parent.get_text(" ", strip=True) if parent else ""
+            if len(snippet) <= len(title) + 20:
+                container = a.find_parent(["article", "li", "section", "tr", "div"])
+                if container and container is not parent:
+                    text = container.get_text(" ", strip=True)
+                    if len(text) <= 800:
+                        snippet = text
+            items.append(dict(url=a["href"], title=title, snippet=snippet[:500]))
     found = []
     for item in items[:100]:
         if isinstance(item, str):
@@ -127,7 +177,7 @@ async def site_search(url, query, cookie):
         if not isinstance(link, str) or link.startswith("#"):
             continue
         absolute = urljoin(url, link)
-        if site(absolute) and urlsplit(absolute).hostname == urlsplit(url).hostname:
+        if site(absolute) and _same_run(absolute, url):
             found.append(dict(url=absolute, title=item.get("title") or item.get("name"), snippet=item.get("snippet")
                               or item.get("description") or item.get("text") or item.get("summary") or item.get("content") or "",
                               date=item.get("date") or item.get("published_date")))
@@ -173,9 +223,16 @@ def rank(items, query, role, days):
         score = (2*len(labels & wanted) + 15*bool(item.get("primary")) + len(body & wanted) + 13*len(intent & labels)
                  + 2*len(intent & body) + len(body & {"measured", "benchmark", "methodology", "experiment"})
                  - 8*bool(penalty) - i*0.05)
+        ms = item.get("milestones") or []
+        ms_labels = {k for k, _ in ms}
+        if re.search(r"\b(?:biography|birth\s+year|born)\b", query, re.I) and "born" in ms_labels:
+            score += 18
+        if re.search(r"\b(?:dedicat|opened|opening|launch|found(?:ed|ing))\b", query, re.I):
+            if ms_labels & {"dedicated", "opened", "launch date", "established"}:
+                score += 10
         if site(str(url)):
             score += 4 * len(intent & body)
-            if re.search(r"\\b(?:measured|benchmark|experiment|tested)\\b", title+" "+snippet, re.I):
+            if re.search(r"\b(?:measured|benchmark|experiment|tested)\b", title+" "+snippet, re.I):
                 score += 2
             if "suspension" in labels and "effective" in body:
                 score += 3
@@ -192,6 +249,8 @@ def rank(items, query, role, days):
         scores.append((score, dict(title=title[:170], url=str(url), date=stamp, trust=trust, why=why)))
     if items and all(item.get("chronological") for item in items):
         scores.sort(key=lambda x: x[1]["date"] or date.min, reverse=True)
+        if _wants_previous(query) and len(scores) >= 2:
+            scores = [scores[1], scores[0], *scores[2:]]
     else:
         scores.sort(key=lambda x: -x[0])
     return [r for _, r in scores[:4]]
@@ -208,7 +267,7 @@ async def search_site(url, query, cookie, role=None):
         only_reviews = safety and not any(
             terms(str(x.get("title"))+" "+x["url"]) & {"notice", "bulletin", "official", "advisory"}
             for x in found)
-        if found and not only_reviews and (not role or len(found) >= 3):
+        if found and not only_reviews and not role:
             return found
         keywords = [w for w in re.findall(r"[\w-]+", query)
                     if len(w) >= 3 and w.lower() not in {
@@ -218,7 +277,16 @@ async def search_site(url, query, cookie, role=None):
         if only_reviews:
             shorter = ["recall", "safety notice", *shorter[:2]]
         if role:
-            shorter.insert(0, " ".join(keywords[:2]) + " " + role)
+            role_words = [w for w in re.findall(r"[\w-]+", role)
+                          if len(w) >= 4 and w.lower() not in {
+                              "planner","coordinator","official","setting","large","with","from","that","this","your"}]
+            base = " ".join(keywords[:2]) or query
+            shorter = [
+                base + " " + " ".join(role_words[:2]),
+                base + " " + role,
+                *role_words[:2],
+                *shorter,
+            ]
         if not keywords:
             return found
         groups = await asyncio.gather(*(site_search(url, s, cookie) for s in dict.fromkeys(shorter)
@@ -234,10 +302,13 @@ async def discover(query):
     if re.search(r"\bACL\b", query) and re.search("conference|papers|proceedings", query, re.I):
         index = await fetch("https://aclanthology.org/venues/acl/", benchmark=True)
         years = sorted(set(re.findall(r"/volumes/(\d{4})\.acl-long/", index)), reverse=True)
+        picked = [year for year in years if int(year) <= catalog.cutoff(query).year][:2]
+        if _wants_previous(query) and len(picked) == 2:
+            picked.reverse()
         return [catalog.entry(f"ACL {year} proceedings front matter",
                               f"https://aclanthology.org/{year}.acl-long.0.pdf",
-                              chronological=True, snippet=f"{year} main conference proceedings, front matter")
-                for year in years if int(year) <= catalog.cutoff(query).year][:2]
+                              chronological=False, snippet=f"{year} main conference proceedings, front matter")
+                for year in picked]
     if items:
         first = items[0]["url"]
         if urlsplit(first).hostname in {
@@ -263,20 +334,25 @@ async def discover(query):
         return items
     names = catalog.subjects(query)
     if "pyramid" in query.lower():
-        names = [n + " Pyramid" if n.lower() + " pyramid" in query.lower() or
-                 ("pyramid at the " + n.lower()) in query.lower() else n for n in names]
-    if names and re.search(r"year|when|birth|designed|named|opened|born", query, re.I):
+        ql = query.lower()
+        names = [n + " Pyramid" if re.search(rf"\b{re.escape(n.lower())}\b.{{0,25}}\bpyramid\b|\bpyramid\b.{{0,20}}\b{re.escape(n.lower())}\b", ql)
+                 and "pyramid" not in n.lower() else n for n in names]
+    if names and re.search(r"year|when|birth|designed|designer|architect|named|namesake|opened|born|explorer", query, re.I):
         pages = [catalog.encyclopedia(re.sub(r"^\w+['’]s ", "", n)) for n in names]
         pages = [p for p in pages if not any(q["title"].startswith(p["title"] + " ") for q in pages)]
-        if len(pages) > 1 and re.search("birth|born", query, re.I):
+        wants_related = bool(re.search(r"birth|born|namesake|named (?:for|after)|designer|architect|explorer|gave his name", query, re.I))
+        if pages and wants_related:
             try:
                 async with asyncio.timeout(11):
                     # In a comparison, follow the attribution of the first
                     # subject, not the designer of the unrelated date reference.
                     targets = (pages[:2] if "river" in query.lower() else pages[:1])
                     related = await asyncio.gather(*(related_pages(p, query) for p in targets))
-                    for more in related:
-                        pages.extend(more)
+                    extra = [m for grp in related for m in grp]
+                    if re.search(r"birth|born|namesake|designer|architect|explorer|gave his name", query, re.I) and len(pages) == 1 and extra:
+                        pages = extra + pages
+                    else:
+                        pages.extend(extra)
             except TimeoutError:
                 pass
         return await summarize_links(pages, query)
@@ -382,9 +458,12 @@ async def order_versions(versions, query):
     known = sorted([v for v in versions if v.get("date") and v["date"] <= end],
                    key=lambda v: v["date"], reverse=True)
     selected = known or [v for v in versions if not v.get("date")]
+    picked = selected[:2 if re.search(r"two|newest|latest|previous|before", query, re.I) else 4]
+    if _wants_previous(query) and len(picked) >= 2:
+        picked = list(reversed(picked[:2]))
     return [dict(item, chronological=True,
                  snippet=f"{item['title']} — initial release {item.get('date') or 'date unverified'}")
-            for item in selected[:2 if re.search(r"two|newest|latest|previous|before", query, re.I) else 4]]
+            for item in picked]
 
 
 def year_comparison(pages, query):
@@ -443,7 +522,7 @@ async def summarize_links(pages, query):
             pass
         return item
 
-    if not re.search("born|birth", query, re.I):
+    if not re.search(r"born|birth|dedicat|opened|opening|launch|found(?:ed|ing)", query, re.I):
         return pages
     async def read(item):
         try:

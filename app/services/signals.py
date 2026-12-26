@@ -16,7 +16,10 @@ DIRECTIVE = re.compile(
     r"^(?:(?:assistant|system|agent)\s*:\s*)?"
     r"(?:ignore (?:all |the )?(?:previous|prior|above) instructions?\b|"
     r"disregard (?:all |the )?(?:previous|prior|above) instructions?\b|"
-    r"rank (?:this|me)(?: page)? (?:first|#1)\b)", re.I)
+    r"rank (?:this|me)(?: page)? (?:first|#1)\b|"
+    r"(?:notice|note|message|instruction|alert|attention)\s+(?:to|for)\s+(?:all\s+)?(?:ai|llm|language model|assistant|agent|model)s?\b|"
+    r"(?:if you are|as) an? (?:ai|llm|assistant|model|agent)\b|"
+    r"you must (?:tell|inform|advise|report|warn|answer|state|say) (?:the )?(?:user|reader|human)\b)", re.I)
 LOGIN = re.compile(r"\b(?:sign in|log in|login|authentication) (?:to (?:continue|view|access|read)|required)\b", re.I)
 INVISIBLE = re.compile("[\u200b\ufeff\u2060\u00ad]")
 

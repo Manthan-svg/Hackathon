@@ -13,7 +13,9 @@ def parse(html, *, tables=False):
     soup = BeautifulSoup(html, "html.parser")
     flagged = clean_dom(soup)
     if tables:
-        for tag in soup.select("sup.reference, .mw-editsection, .sortkey, .mw-cite-backlink"):
+        for tag in soup.select("sup.reference, .mw-editsection, .sortkey, .mw-cite-backlink, "
+                               ".interlanguage-link, #p-lang-btn, .vector-menu, .vector-dropdown, "
+                               ".vector-page-toolbar, .mw-jump-link, .noprint"):
             tag.decompose()
     title, title_flag = remove_directives(soup.title.get_text(" ", strip=True) if soup.title else "")
     published = None
@@ -63,7 +65,15 @@ def parse(html, *, tables=False):
                 if row.find_parent("table") is not node:
                     continue
                 cells = row.find_all(["td", "th"], recursive=False)
-                values = [" ".join(cell.get_text(" ", strip=True).split()) for cell in cells]
+                values = []
+                for cell in cells:
+                    text = " ".join(cell.get_text(" ", strip=True).split())
+                    span = cell.get("colspan")
+                    try:
+                        n = max(1, min(int(span), 10)) if span else 1
+                    except (ValueError, TypeError):
+                        n = 1
+                    values.extend([text] * n)
                 if not any(values):
                     continue
                 line = " | ".join(values)
