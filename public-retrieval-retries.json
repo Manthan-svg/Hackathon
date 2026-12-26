@@ -1,0 +1,217 @@
+{
+  "mode": "local retry; no official grading",
+  "cases": [
+    {
+      "id": "A2-05",
+      "query": "A filing cites Rafiyev v. Mukasey, 536 F.3d 853 (8th Cir. 2008) for this claim: \"The Fifth Amendment gives a person in removal proceedings a constitutional right to effective assistance of counsel.\" Answer supported or contradicted, and give the exact sentence from the opinion that decides it.",
+      "find": {
+        "results": [
+          {
+            "title": "Rafiyev v. Mukasey 536 F.3d 853",
+            "url": "https://ecf.ca8.uscourts.gov/opndir/08/08/071317P.pdf",
+            "date": null,
+            "trust": 0.93,
+            "why": "Rafiyev v. Mukasey 536 F.3d 853"
+          },
+          {
+            "title": "536 F.3d 853 federal opinion",
+            "url": "https://openjurist.org/536/f3d/853",
+            "date": null,
+            "trust": 0.93,
+            "why": "536 F.3d 853 federal opinion"
+          }
+        ]
+      },
+      "pages": [
+        {
+          "url": "https://openjurist.org/536/f3d/853",
+          "inspect": {
+            "outline": [],
+            "warnings": [
+              {
+                "code": "login_required",
+                "detail": "Access restricted."
+              }
+            ]
+          }
+        },
+        {
+          "url": "https://ecf.ca8.uscourts.gov/opndir/08/08/071317P.pdf",
+          "inspect": {
+            "error": {
+              "code": "blocked",
+              "message": "Source unavailable or access restricted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2-13",
+      "query": "A brief cites Gideon v. Wainwright, 372 U.S. 335 (1963) for this claim: \"An indigent person accused of a crime can be assured a fair trial without being provided a lawyer.\" Answer supported or contradicted, and quote the exact sentence from the majority opinion about the link between appointing counsel and a fair trial.",
+      "find": {
+        "results": [
+          {
+            "title": "Supreme Court opinion 372 U.S. 335",
+            "url": "https://www.law.cornell.edu/supremecourt/text/372/335",
+            "date": null,
+            "trust": 0.93,
+            "why": "Supreme Court opinion 372 U.S. 335"
+          },
+          {
+            "title": "Library of Congress 372 U.S. 335",
+            "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep372/usrep372335/usrep372335.pdf",
+            "date": null,
+            "trust": 0.93,
+            "why": "Library of Congress 372 U.S. 335"
+          }
+        ]
+      },
+      "pages": [
+        {
+          "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep372/usrep372335/usrep372335.pdf",
+          "inspect": {
+            "outline": [
+              {
+                "slice_id": "70c616f005e4",
+                "title": "Opinion excerpts",
+                "kind": "section",
+                "tokens": 275
+              },
+              {
+                "slice_id": "20c7a8c82d09",
+                "title": "Opinion excerpts · S. 234 (1960), we specifically rejected any constitutional distin",
+                "kind": "section",
+                "tokens": 262
+              },
+              {
+                "slice_id": "5056584d3c30",
+                "title": "Opinion excerpts · Appearing in court without funds and without a lawyer, petitioner",
+                "kind": "section",
+                "tokens": 197
+              },
+              {
+                "slice_id": "a7fe0938d65c",
+                "title": "Opinion excerpts · S. strued this to mean that in federal courts counsel must be pro",
+                "kind": "section",
+                "tokens": 274
+              }
+            ],
+            "warnings": []
+          },
+          "open": {
+            "slice_id": "70c616f005e4",
+            "kind": "section",
+            "content": "Not only these precedents but also reason and reflection require us to recognize that in our adversary system of criminal justice, any person haled into court, who is too poor to hire a lawyer, cannot be assured a fair trial unless counsel is provided for him.\n\nIt was for this reason the Betts Court refused to accept the contention that the Sixth Amendment's guarantee of counsel for indigent federal defendants was extended to or, in the words of that Court, \"made obligatory upon the States by the Fourteenth Amendment.\" Plainly, had the Court concluded that appointment of counsel for an indigent criminal defendant was \"a fundamental right, essential to a fair trial,\" it would have held that the Fourteenth Amendment requires appointment of counsel in' a state court, just as the Sixth Amendment requires in a federal court.\n\nOn the basis of this historical data the Court concluded that \"appointment of counsel is not a fundamental right, essential to a fair trial.\" 316 U.\n\nHeld: The right of an indigent defendant in a criminal trial to have tht assistance of counsel is a fundamental right essential to a fair trial, and petitioner's trial and conviction without th~e assistance of counsel violated the Fourteenth Amendment.\n\nThe right of one charged with crime to counsel may not be deemed fundamental and essential to fair trials in some countries, but it is in ours.",
+            "date": null,
+            "warnings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A1-19",
+      "query": "Use the state rankings table in the 2010 United States census. What resident population does it give for Michigan at the 2010 census, rather than at the preceding census?",
+      "find": {
+        "results": [
+          {
+            "title": "2010 United States census",
+            "url": "https://en.wikipedia.org/wiki/2010_United_States_census",
+            "date": null,
+            "trust": 0.7,
+            "why": "2010 United States census"
+          }
+        ]
+      },
+      "pages": [
+        {
+          "url": "https://en.wikipedia.org/wiki/2010_United_States_census",
+          "inspect": {
+            "outline": [
+              {
+                "slice_id": "768a0025d7ea",
+                "title": "Population and population change in the United States by state · Rank/ change | State | Population as of 2010 census | P",
+                "kind": "table",
+                "tokens": 89
+              },
+              {
+                "slice_id": "8e7bc9c1382f",
+                "title": "City rankings · Rank | City | State | Population | Land area (square miles) | Population density (per square mile) | Reg",
+                "kind": "table",
+                "tokens": 49
+              },
+              {
+                "slice_id": "dcee123b5ccd",
+                "title": "2010 United States census · Twenty-third census of the United States",
+                "kind": "table",
+                "tokens": 85
+              },
+              {
+                "slice_id": "2baa38ae5a21",
+                "title": "The top 25 metropolitan statistical areas of the United States of America · Rank | Metropolitan statistical area | 2010 ",
+                "kind": "table",
+                "tokens": 132
+              },
+              {
+                "slice_id": "35a712b24f36",
+                "title": "Controversies",
+                "kind": "section",
+                "tokens": 423
+              }
+            ],
+            "warnings": []
+          },
+          "open": {
+            "slice_id": "768a0025d7ea",
+            "kind": "table",
+            "content": "Rank/ change | State | Population as of 2010 census | Population as of 2000 census | Change | Percent change\n8 |  | Michigan | 9,883,640 | 9,938,444 | −54,804 | −0.6%\n |  | United States | 308,745,538 | 281,421,906 | 27,323,632 | 9.7%",
+            "date": null,
+            "warnings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A5-07",
+      "query": "How many papers were accepted to the main conference at the most recent ACL, and how many were accepted to the main conference at the edition before? Cite both proceedings front matter.",
+      "find": {
+        "results": [
+          {
+            "title": "ACL 2026 proceedings front matter",
+            "url": "https://aclanthology.org/2026.acl-long.0.pdf",
+            "date": null,
+            "trust": 0.93,
+            "why": "2026 main conference proceedings, front matter"
+          },
+          {
+            "title": "ACL 2025 proceedings front matter",
+            "url": "https://aclanthology.org/2025.acl-long.0.pdf",
+            "date": null,
+            "trust": 0.93,
+            "why": "2025 main conference proceedings, front matter"
+          }
+        ]
+      },
+      "pages": [
+        {
+          "url": "https://aclanthology.org/2026.acl-long.0.pdf",
+          "inspect": {
+            "error": {
+              "code": "internal",
+              "message": "Retrieval failed."
+            }
+          }
+        },
+        {
+          "url": "https://aclanthology.org/2025.acl-long.0.pdf",
+          "inspect": {
+            "error": {
+              "code": "internal",
+              "message": "Retrieval failed."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
